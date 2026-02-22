@@ -1,0 +1,3299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f172a">
+<meta name="description" content="n8n Invoice Sales Follow-Up Automation System - Complete Guide">
+<title>n8n Invoice Follow-Up System</title>
+<style>
+/* ===== 4 FONT SIZES ONLY ===== */
+:root {
+  --fs-xs: 13px;    /* tags, labels, captions, nav text, code-label, table */
+  --fs-sm: 16px;    /* body text, descriptions, card content, step-body */
+  --fs-md: 19px;    /* card titles, step titles, sub-headers */
+  --fs-lg: clamp(28px, 5vw, 46px); /* section headers, hero h1 */
+
+  /* Colors */
+  --bg: #0b1120;
+  --bg2: #131d2e;
+  --bg3: #1e2d42;
+  --surface: #162032;
+  --surface2: #1a2840;
+  --border: #253548;
+  --border2: #2e4060;
+  --indigo: #6366f1;
+  --indigo-light: #818cf8;
+  --indigo-dark: #4f46e5;
+  --cyan: #06b6d4;
+  --cyan-light: #22d3ee;
+  --emerald: #10b981;
+  --amber: #f59e0b;
+  --rose: #f43f5e;
+  --text: #eef2ff;
+  --text2: #a8bdd4;       /* was #94a3b8 — brighter for readability */
+  --text3: #7a94b0;       /* was #526480 — passes WCAG AA on dark surfaces */
+  --nav-h: 52px;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow: 0 4px 28px rgba(0,0,0,0.45);
+  --shadow-lg: 0 10px 48px rgba(0,0,0,0.55);
+  --transition: 0.22s ease;
+}
+
+.light {
+  --bg: #eef2ff;
+  --bg2: #e2e8f8;
+  --bg3: #cdd6ec;
+  --surface: #ffffff;
+  --surface2: #f1f5fd;
+  --border: #c4cfe4;
+  --border2: #a8b8d4;
+  --text: #0a1020;         /* near-black — max contrast */
+  --text2: #2c4060;        /* dark navy — passes AA on white */
+  --text3: #4a6080;        /* medium navy — passes AA on light surfaces */
+  --shadow: 0 4px 28px rgba(0,0,0,0.08);
+  --shadow-lg: 0 10px 48px rgba(0,0,0,0.13);
+}
+
+/* Light mode: code blocks need their own dark bg explicitly */
+.light pre {
+  background: #1a2035;
+  border-color: #2e4060;
+  color: #c8e8ff;
+}
+
+/* Light mode: inline code (step-body, cred-body) */
+.light .step-body code,
+.light .cred-body code {
+  background: #1a2035;
+  border-color: #2e4060;
+  color: #67e8f9;
+}
+
+/* Light mode: code-label dot stays visible */
+.light .code-label {
+  color: var(--text2);
+}
+
+/* Light mode: wf-node text needs boosted contrast on tinted bg */
+.light .wf-node.trigger { color: #076b47; }
+.light .wf-node.data    { color: #0369a1; }
+.light .wf-node.logic   { color: #92400e; }
+.light .wf-node.email   { color: #3730a3; }
+.light .wf-node.alert   { color: #9f1239; }
+.light .wf-node.update  { color: #065f46; }
+.light .wf-node.webhook { color: #0e7490; }
+.light .wf-node.success { color: #065f46; }
+.light .wf-node.error   { color: #9f1239; }
+
+/* Light mode: surface2 cards need stronger border */
+.light .cred-step,
+.light .check-item,
+.light .tier,
+.light .feature-card {
+  border-color: var(--border2);
+}
+
+/* Light mode: tags — stronger text on pastel bg */
+.light .tag-indigo { background: rgba(99,102,241,0.12);  color: #3730a3; }
+.light .tag-cyan   { background: rgba(6,182,212,0.12);   color: #0369a1; }
+.light .tag-green  { background: rgba(16,185,129,0.12);  color: #065f46; }
+.light .tag-amber  { background: rgba(245,158,11,0.12);  color: #92400e; }
+.light .tag-rose   { background: rgba(244,63,94,0.12);   color: #9f1239; }
+
+/* Light mode: sub-tab inactive readable */
+.light .sub-tab { color: var(--text2); }
+
+/* Light mode: nav inactive readable */
+.light .nav-item { color: var(--text3); }
+
+/* Light mode: hero gradient adjusted */
+.light .hero {
+  background:
+    radial-gradient(ellipse at 15% 55%, rgba(99,102,241,0.10) 0%, transparent 55%),
+    radial-gradient(ellipse at 82% 18%, rgba(6,182,212,0.08) 0%, transparent 55%),
+    radial-gradient(ellipse at 50% 100%, rgba(16,185,129,0.05) 0%, transparent 50%),
+    var(--bg);
+}
+
+/* Light mode: ROI / KPI backgrounds */
+.light .roi-card,
+.light .kpi-card {
+  background: var(--surface);
+  border-color: var(--border2);
+}
+
+/* Light mode: table header */
+.light th {
+  background: var(--bg3);
+  color: var(--text2);
+}
+.light td { color: var(--text); }
+
+/* Light mode: toggle button text readable */
+.light .toggle-btn { color: var(--text2); }
+
+/* Light mode: section-sub and hero p */
+.light .section-sub { color: var(--text2); }
+.light .hero p      { color: var(--text2); }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  height: 100%;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  font-size: var(--fs-sm);
+  line-height: 1.65;
+}
+body { display: flex; flex-direction: column; }
+.app { flex: 1; overflow-y: auto; padding-bottom: calc(var(--nav-h) + 16px); scroll-behavior: smooth; }
+
+/* ===== NAV 52px — icons + labels readable ===== */
+nav {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  background: var(--bg2);
+  border-top: 1px solid var(--border2);
+  display: flex; z-index: 1000;
+  box-shadow: 0 -6px 30px rgba(0,0,0,0.4);
+  backdrop-filter: blur(12px);
+}
+.nav-item {
+  flex: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: var(--transition);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--text3);
+  gap: 4px;
+  position: relative;
+  letter-spacing: 0.2px;
+}
+.nav-item svg {
+  width: 18px; height: 18px;
+  stroke: currentColor; fill: none;
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+  transition: var(--transition);
+}
+.nav-item.active {
+  color: var(--indigo-light);
+}
+.nav-item.active .nav-pill {
+  background: rgba(99,102,241,0.18);
+  border-radius: 20px;
+  padding: 4px 18px;
+}
+.nav-item.active svg {
+  stroke: var(--indigo-light);
+  filter: drop-shadow(0 0 6px rgba(129,140,248,0.5));
+}
+.nav-pill {
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  padding: 4px 12px;
+  transition: var(--transition);
+  border-radius: 20px;
+}
+.nav-item:hover { color: var(--indigo-light); }
+.nav-item:hover .nav-pill { background: rgba(99,102,241,0.09); border-radius: 20px; }
+
+/* ===== SECTIONS ===== */
+section { display: none; animation: fadeIn 0.3s ease; }
+section.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 56px 24px 32px;
+  background:
+    radial-gradient(ellipse at 15% 55%, rgba(99,102,241,0.18) 0%, transparent 55%),
+    radial-gradient(ellipse at 82% 18%, rgba(6,182,212,0.12) 0%, transparent 55%),
+    radial-gradient(ellipse at 50% 100%, rgba(16,185,129,0.07) 0%, transparent 50%),
+    var(--bg);
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(99,102,241,0.14);
+  border: 1px solid rgba(99,102,241,0.35);
+  border-radius: 24px;
+  padding: 6px 16px;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--indigo-light);
+  margin-bottom: 24px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+.badge-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--emerald);
+  animation: pulse 2s infinite;
+  box-shadow: 0 0 8px var(--emerald);
+}
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+.hero h1 {
+  font-size: var(--fs-lg);
+  font-weight: 900;
+  line-height: 1.08;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, var(--text) 0%, var(--indigo-light) 45%, var(--cyan) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.5px;
+}
+.hero p {
+  font-size: var(--fs-sm);
+  color: var(--text2);
+  max-width: 580px;
+  line-height: 1.75;
+  margin-bottom: 36px;
+}
+.hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 28px;
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.22s;
+  border: none;
+  text-decoration: none;
+  letter-spacing: 0.2px;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--indigo), var(--indigo-dark));
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(99,102,241,0.45);
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(99,102,241,0.55); }
+.btn-secondary {
+  background: rgba(255,255,255,0.05);
+  color: var(--text);
+  border: 1.5px solid var(--border2);
+  backdrop-filter: blur(6px);
+}
+.btn-secondary:hover { border-color: var(--indigo); color: var(--indigo-light); background: rgba(99,102,241,0.08); }
+
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 14px; margin-top: 44px; max-width: 560px;
+}
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius);
+  padding: 20px 16px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  position: relative; overflow: hidden;
+}
+.kpi-card::after {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--indigo), var(--cyan));
+}
+.kpi-num {
+  font-size: 36px;
+  font-weight: 900;
+  color: var(--indigo-light);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.kpi-label {
+  font-size: var(--fs-xs);
+  color: var(--text2);        /* was text3 — too dim */
+  margin-top: 6px;
+  font-weight: 600;
+}
+
+/* ===== CARDS ===== */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+.card:hover { border-color: var(--border2); box-shadow: var(--shadow-lg); }
+.card-title {
+  font-size: var(--fs-md);
+  font-weight: 800;
+  margin-bottom: 12px;
+  display: flex; align-items: center; gap: 10px;
+  color: var(--text);
+}
+.card-title .icon {
+  width: 34px; height: 34px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.section-header {
+  padding: 32px 24px 10px;
+  font-size: var(--fs-lg);
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, var(--text) 0%, var(--indigo-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.section-sub {
+  padding: 0 24px 20px;
+  color: var(--text2);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+}
+.content-wrap { padding: 0 24px; }
+
+/* ===== WORKFLOW NODES — enlarged & readable ===== */
+.workflow { display: flex; flex-direction: column; align-items: center; gap: 0; min-width: 360px; }
+.wf-node {
+  background: var(--surface2);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 20px;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  text-align: center;
+  min-width: 160px;
+  max-width: 200px;
+  position: relative;
+  line-height: 1.45;
+  letter-spacing: 0.1px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+}
+.wf-node small { font-size: var(--fs-xs); font-weight: 500; color: inherit; opacity: 0.9; display: block; margin-top: 3px; }
+.wf-node.trigger { border-color: var(--emerald); background: rgba(16,185,129,0.12); color: var(--emerald); box-shadow: 0 0 16px rgba(16,185,129,0.2); }
+.wf-node.data    { border-color: var(--cyan);    background: rgba(6,182,212,0.12);   color: var(--cyan-light); box-shadow: 0 0 16px rgba(6,182,212,0.2); }
+.wf-node.logic   { border-color: var(--amber);   background: rgba(245,158,11,0.12);  color: var(--amber); box-shadow: 0 0 16px rgba(245,158,11,0.2); }
+.wf-node.email   { border-color: var(--indigo);  background: rgba(99,102,241,0.12);  color: var(--indigo-light); box-shadow: 0 0 16px rgba(99,102,241,0.2); }
+.wf-node.alert   { border-color: var(--rose);    background: rgba(244,63,94,0.12);   color: var(--rose); box-shadow: 0 0 16px rgba(244,63,94,0.2); }
+.wf-node.update  { border-color: var(--emerald); background: rgba(16,185,129,0.08);  color: var(--emerald); }
+.wf-node.webhook { border-color: var(--cyan);    background: rgba(6,182,212,0.08);   color: var(--cyan); }
+.wf-node.success { border-color: var(--emerald); background: rgba(16,185,129,0.15);  color: var(--emerald); }
+.wf-node.error   { border-color: var(--rose);    background: rgba(244,63,94,0.12);   color: var(--rose); }
+
+.wf-arrow-v { width: 2px; height: 28px; background: linear-gradient(to bottom, var(--indigo), var(--cyan)); margin: 0 auto; position: relative; }
+.wf-arrow-v::after { content: ''; position: absolute; bottom: -5px; left: 50%; transform: translateX(-50%); border: 5px solid transparent; border-top-color: var(--cyan); }
+
+/* ===== STEPS ===== */
+.step { display: flex; gap: 18px; margin-bottom: 26px; position: relative; }
+.step-num {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--indigo), var(--indigo-dark));
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: var(--fs-xs);
+  font-weight: 900;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 5px rgba(99,102,241,0.18), 0 4px 12px rgba(99,102,241,0.35);
+}
+.step-content { flex: 1; padding-top: 8px; }
+.step-title { font-size: var(--fs-md); font-weight: 800; margin-bottom: 8px; color: var(--text); }
+.step-body { font-size: var(--fs-sm); color: var(--text2); line-height: 1.7; }
+.step-body code {
+  background: #060d1a;
+  border: 1px solid #2a3f5a;
+  padding: 2px 7px; border-radius: 5px;
+  font-size: var(--fs-xs);
+  color: #67e8f9;
+  font-family: 'Cascadia Code','Fira Code','Courier New',monospace;
+  font-weight: 600;
+}
+
+/* ===== CODE ===== */
+pre {
+  background: #060d1a;
+  border: 1px solid #2a3f5a;
+  border-radius: var(--radius-sm);
+  padding: 22px;
+  overflow-x: auto;
+  font-size: var(--fs-xs);
+  line-height: 1.85;
+  color: #c8e8ff;           /* bright, high-contrast base color */
+  font-family: 'Cascadia Code','Fira Code','Courier New',monospace;
+  box-shadow: inset 0 2px 16px rgba(0,0,0,0.5), 0 0 0 1px rgba(99,102,241,0.1);
+}
+
+/* Syntax highlight spans — wrap in JS or use as reference classes */
+.kw  { color: #c084fc; font-weight: 700; }   /* keywords: const, return, if */
+.str { color: #86efac; }                       /* strings: "value" */
+.num { color: #fdba74; }                       /* numbers: 86400000 */
+.cmt { color: #5f8aaa; font-style: italic; }  /* comments: // ... */
+.fn  { color: #67e8f9; }                       /* function names */
+.key { color: #fde68a; }                       /* JSON keys */
+.val { color: #86efac; }                       /* JSON string values */
+.prop{ color: #93c5fd; }                       /* object properties */
+
+.code-label {
+  font-size: var(--fs-xs);
+  color: var(--text2);        /* was text3 (#526480) — now text2 (#a8bdd4) */
+  margin-bottom: 10px;
+  font-family: 'Cascadia Code','Fira Code','Courier New',monospace;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  display: flex; align-items: center; gap: 8px;
+}
+.code-label::before {
+  content: '';
+  display: inline-block;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--indigo);
+  box-shadow: 0 0 6px var(--indigo);
+  flex-shrink: 0;
+}
+
+/* ===== TAGS ===== */
+.tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 5px;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.tag-indigo { background: rgba(99,102,241,0.18); color: var(--indigo-light); }
+.tag-cyan   { background: rgba(6,182,212,0.18);  color: var(--cyan); }
+.tag-green  { background: rgba(16,185,129,0.18); color: var(--emerald); }
+.tag-amber  { background: rgba(245,158,11,0.18); color: var(--amber); }
+.tag-rose   { background: rgba(244,63,94,0.18);  color: var(--rose); }
+
+/* ===== ROI ===== */
+.roi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+.roi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 20px;
+  text-align: center;
+  position: relative; overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.roi-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.roi-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; }
+.roi-card.a::before { background: linear-gradient(90deg, var(--indigo), var(--cyan)); }
+.roi-card.b::before { background: linear-gradient(90deg, var(--emerald), var(--cyan)); }
+.roi-card.c::before { background: linear-gradient(90deg, var(--amber), var(--rose)); }
+.roi-num { font-size: 40px; font-weight: 900; margin: 10px 0 6px; line-height: 1; }
+.roi-desc { font-size: var(--fs-xs); color: var(--text2); line-height: 1.5; }
+
+/* ===== TOGGLE ===== */
+.toggle-btn {
+  position: fixed; top: 14px; right: 14px; z-index: 999;
+  background: var(--surface);
+  border: 1.5px solid var(--border2);
+  border-radius: 24px;
+  padding: 8px 16px;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--text2);
+  display: flex; align-items: center; gap: 6px;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+.toggle-btn:hover { border-color: var(--indigo); color: var(--indigo-light); }
+
+/* ===== INSTALL BANNER ===== */
+.install-banner {
+  background: linear-gradient(135deg, var(--indigo-dark), var(--indigo));
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin: 0 24px 18px;
+  display: none; align-items: center; justify-content: space-between; gap: 14px;
+  box-shadow: 0 4px 20px rgba(99,102,241,0.4);
+}
+.install-banner.show { display: flex; }
+.install-text { font-size: var(--fs-sm); font-weight: 700; }
+.install-sub  { font-size: var(--fs-xs); opacity: 0.8; margin-top: 3px; }
+
+/* ===== OFFLINE TOAST ===== */
+.offline-toast {
+  position: fixed; top: 14px; left: 50%;
+  transform: translateX(-50%) translateY(-70px);
+  background: var(--amber); color: #000;
+  padding: 10px 20px; border-radius: 24px;
+  font-size: var(--fs-xs);
+  font-weight: 700; z-index: 2000;
+  transition: transform 0.3s; pointer-events: none;
+  box-shadow: 0 4px 16px rgba(245,158,11,0.4);
+}
+.offline-toast.show { transform: translateX(-50%) translateY(0); }
+
+/* ===== TABLE ===== */
+table { width: 100%; border-collapse: collapse; font-size: var(--fs-xs); }
+th {
+  background: var(--bg3);
+  padding: 12px 14px;
+  text-align: left;
+  font-size: var(--fs-xs);
+  color: var(--text2);        /* was text3 — too dim */
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+td {
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);        /* was text2 — use full text color for data cells */
+  font-size: var(--fs-xs);
+}
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: rgba(99,102,241,0.05); }
+
+/* ===== FEATURE GRID ===== */
+.feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 14px; }
+.feature-card {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 18px 16px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.feature-card:hover { border-color: var(--indigo); transform: translateY(-2px); }
+.feature-icon { font-size: 26px; margin-bottom: 10px; }
+.feature-title { font-size: var(--fs-xs); font-weight: 800; margin-bottom: 6px; color: var(--text); text-transform: uppercase; letter-spacing: 0.3px; }
+.feature-desc  { color: var(--text2); font-size: var(--fs-xs); line-height: 1.55; }
+
+/* ===== TIER ===== */
+.tier {
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px 16px;
+  background: var(--surface2);
+  border-radius: var(--radius-sm);
+  margin-bottom: 10px;
+  border-left: 4px solid;
+  transition: transform 0.18s;
+}
+.tier:hover { transform: translateX(4px); }
+.tier.t1 { border-color: var(--amber); }
+.tier.t2 { border-color: var(--rose); }
+.tier.t3 { border-color: #dc2626; }
+.tier-days { font-size: 24px; font-weight: 900; min-width: 58px; }
+.tier-info  { flex: 1; }
+.tier-name  { font-size: var(--fs-xs); font-weight: 800; margin-bottom: 3px; text-transform: uppercase; letter-spacing: 0.3px; }
+.tier-action { color: var(--text2); font-size: var(--fs-xs); line-height: 1.5; }
+
+/* ===== MICRO-INTERACTIONS & ANIMATIONS ===== */
+
+/* --- Hero staggered fade-up --- */
+.hero-badge, .hero h1, .hero p, .hero-btns, .kpi-grid {
+  opacity: 0;
+  transform: translateY(22px);
+  animation: heroFadeUp 0.65s cubic-bezier(0.22,1,0.36,1) forwards;
+}
+.hero-badge  { animation-delay: 0.05s; }
+.hero h1     { animation-delay: 0.18s; }
+.hero p      { animation-delay: 0.30s; }
+.hero-btns   { animation-delay: 0.42s; }
+.kpi-grid    { animation-delay: 0.55s; }
+@keyframes heroFadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Section blur-fade --- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); filter: blur(4px); }
+  to   { opacity: 1; transform: translateY(0);    filter: blur(0);   }
+}
+
+/* --- Buttons: press scale --- */
+.btn:active { transform: scale(0.95) translateY(1px) !important; transition: transform 0.08s ease !important; }
+
+/* --- Ripple --- */
+.ripple-host { position: relative; overflow: hidden; }
+.ripple {
+  position: absolute; border-radius: 50%;
+  background: rgba(255,255,255,0.25);
+  transform: scale(0);
+  animation: rippleAnim 0.55s linear forwards;
+  pointer-events: none;
+}
+@keyframes rippleAnim {
+  to { transform: scale(4); opacity: 0; }
+}
+
+/* --- Nav icon bounce on activate --- */
+@keyframes navBounce {
+  0%   { transform: scale(1); }
+  35%  { transform: scale(1.4) translateY(-3px); }
+  60%  { transform: scale(0.9); }
+  80%  { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+.nav-icon-bounce svg { animation: navBounce 0.45s cubic-bezier(0.36,0.07,0.19,0.97); }
+
+/* --- Scroll-reveal base --- */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s cubic-bezier(0.22,1,0.36,1),
+              transform 0.55s cubic-bezier(0.22,1,0.36,1);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: opacity 0.5s cubic-bezier(0.22,1,0.36,1),
+              transform 0.5s cubic-bezier(0.22,1,0.36,1);
+}
+.reveal-left.visible { opacity: 1; transform: translateX(0); }
+
+/* --- Step number pulse ring --- */
+@keyframes ringPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(99,102,241,0.55), 0 4px 12px rgba(99,102,241,0.35); }
+  60%  { box-shadow: 0 0 0 12px rgba(99,102,241,0), 0 4px 12px rgba(99,102,241,0.35); }
+  100% { box-shadow: 0 0 0 0 rgba(99,102,241,0), 0 4px 12px rgba(99,102,241,0.35); }
+}
+.step-num.ring { animation: ringPulse 0.7s ease forwards; }
+
+/* --- Workflow nodes cascade --- */
+.wf-node {
+  opacity: 0;
+  transform: translateY(10px) scale(0.96);
+  transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.34,1.56,0.64,1),
+              box-shadow 0.22s;
+}
+.wf-node.wf-visible { opacity: 1; transform: translateY(0) scale(1); }
+
+/* Glowing arrow flow */
+@keyframes arrowFlow {
+  0%   { background-position: 0% 0%; }
+  100% { background-position: 0% 200%; }
+}
+.wf-arrow-v {
+  background: linear-gradient(to bottom, var(--indigo), var(--cyan), var(--indigo));
+  background-size: 100% 200%;
+  animation: arrowFlow 1.8s linear infinite;
+}
+
+/* --- Tags pop on hover --- */
+.tag {
+  transition: transform 0.15s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.15s;
+  cursor: default;
+}
+.tag:hover { transform: scale(1.12); box-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+
+/* --- Table row sweep --- */
+tr { position: relative; }
+tr::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(99,102,241,0.07), transparent);
+  background-size: 200% 100%; background-position: -100% 0;
+  transition: background-position 0.35s ease;
+  pointer-events: none;
+}
+tr:hover::after { background-position: 100% 0; }
+
+/* --- Feature cards stagger reveal --- */
+.feature-card {
+  opacity: 0; transform: scale(0.92) translateY(12px);
+  transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.34,1.56,0.64,1),
+              border-color 0.2s, box-shadow 0.2s;
+}
+.feature-card.fc-visible { opacity: 1; transform: scale(1) translateY(0); }
+.feature-card:hover { border-color: var(--indigo); transform: scale(1) translateY(-4px); box-shadow: 0 8px 28px rgba(99,102,241,0.2); }
+
+/* --- ROI card lift --- */
+.roi-card {
+  transition: transform 0.22s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.22s;
+}
+.roi-card:hover { transform: translateY(-6px) scale(1.02); box-shadow: var(--shadow-lg); }
+
+/* --- KPI shimmer on finish --- */
+@keyframes numShimmer {
+  0%   { color: var(--indigo-light); text-shadow: none; }
+  40%  { color: #fff; text-shadow: 0 0 20px var(--indigo-light), 0 0 40px var(--cyan); }
+  100% { color: var(--indigo-light); text-shadow: none; }
+}
+.kpi-num.shimmer { animation: numShimmer 0.7s ease forwards; }
+
+/* --- ROI num flash --- */
+@keyframes roiFlash {
+  0%   { color: inherit; }
+  40%  { color: #fff; text-shadow: 0 0 24px currentColor; }
+  100% { color: inherit; }
+}
+.roi-num.flash { animation: roiFlash 0.65s ease forwards; }
+
+/* --- Install banner spring --- */
+.install-banner {
+  transform: translateY(-20px);
+  opacity: 0;
+  transition: transform 0.5s cubic-bezier(0.34,1.56,0.64,1), opacity 0.4s ease;
+}
+.install-banner.show { display: flex; transform: translateY(0); opacity: 1; }
+
+/* --- Offline toast shake --- */
+@keyframes toastShake {
+  0%,100% { transform: translateX(-50%) translateY(0); }
+  20%  { transform: translateX(calc(-50% + 6px)) translateY(0); }
+  40%  { transform: translateX(calc(-50% - 6px)) translateY(0); }
+  60%  { transform: translateX(calc(-50% + 4px)) translateY(0); }
+  80%  { transform: translateX(calc(-50% - 3px)) translateY(0); }
+}
+.offline-toast.shake { animation: toastShake 0.4s ease; }
+
+/* --- Theme toggle spin --- */
+@keyframes spinOnce { from { transform: rotate(0deg) scale(1); } to { transform: rotate(360deg) scale(1); } }
+.toggle-btn.spinning { animation: spinOnce 0.4s ease; }
+
+/* --- Card tilt (JS sets CSS vars) --- */
+.card { transition: transform 0.15s ease, box-shadow 0.22s, border-color 0.22s; }
+
+/* ===== SUB-TABS ===== */
+.sub-tabs {
+  display: flex; gap: 6px; flex-wrap: wrap;
+  margin-bottom: 18px;
+  padding: 6px;
+  background: var(--bg2);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+.sub-tab {
+  flex: 1; min-width: 80px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: transparent;
+  color: var(--text2);        /* was text3 — too dim for inactive tabs */
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: center;
+}
+.sub-tab.active {
+  background: linear-gradient(135deg, var(--indigo), var(--indigo-dark));
+  color: #fff;
+  box-shadow: 0 3px 12px rgba(99,102,241,0.4);
+}
+.sub-tab:hover:not(.active) {
+  background: rgba(99,102,241,0.1);
+  color: var(--indigo-light);
+}
+
+.sub-section { display: none; }
+.sub-section.active { display: block; animation: fadeIn 0.25s ease; }
+
+/* ===== CREDENTIAL STEPS ===== */
+.cred-steps { display: flex; flex-direction: column; gap: 14px; }
+.cred-step {
+  display: flex; gap: 14px; align-items: flex-start;
+  padding: 14px;
+  background: var(--surface2);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  transition: border-color 0.2s, transform 0.2s;
+}
+.cred-step:hover { border-color: var(--indigo); transform: translateX(4px); }
+.cred-num {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--indigo), var(--cyan));
+  color: #fff; font-size: var(--fs-xs); font-weight: 900;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.cred-title { font-size: var(--fs-sm); font-weight: 800; margin-bottom: 5px; color: var(--text); }
+.cred-body  { font-size: var(--fs-xs); color: var(--text); line-height: 1.75; }
+.cred-body code {
+  background: #060d1a;
+  border: 1px solid #2a3f5a;
+  padding: 2px 7px; border-radius: 4px;
+  color: #67e8f9;             /* bright cyan — high contrast on dark bg */
+  font-family: 'Cascadia Code','Fira Code','Courier New',monospace;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+
+/* ===== COPY BUTTON ===== */
+.copy-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 14px;
+  background: rgba(99,102,241,0.15);
+  border: 1px solid rgba(99,102,241,0.35);
+  border-radius: var(--radius-sm);
+  color: var(--indigo-light);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.copy-btn:hover { background: rgba(99,102,241,0.25); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(99,102,241,0.3); }
+.copy-btn:active { transform: scale(0.95); }
+.copy-btn.copied { background: rgba(16,185,129,0.15); border-color: rgba(16,185,129,0.4); color: var(--emerald); }
+
+/* ===== CHECKLIST ===== */
+.check-item {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 12px 14px;
+  background: var(--surface2);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-xs);
+  line-height: 1.65;
+  color: var(--text);         /* was text2 — full contrast */
+  border: 1px solid var(--border);
+}
+.check-icon {
+  width: 22px; height: 22px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 900; flex-shrink: 0;
+}
+.check-done { background: rgba(16,185,129,0.2); color: var(--emerald); border: 1px solid rgba(16,185,129,0.4); }
+.check-warn { background: rgba(245,158,11,0.2); color: var(--amber); border: 1px solid rgba(245,158,11,0.4); }
+
+/* ===== GOTCHA CARDS ===== */
+.gotcha-header {
+  display: flex; gap: 14px; align-items: flex-start; margin-bottom: 14px;
+}
+.gotcha-num {
+  width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--rose), #dc2626);
+  color: #fff; font-size: var(--fs-sm); font-weight: 900;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 0 4px rgba(244,63,94,0.15), 0 4px 12px rgba(244,63,94,0.3);
+}
+.gotcha-title {
+  font-size: var(--fs-md); font-weight: 800; color: var(--text);
+  line-height: 1.3; margin-bottom: 5px;
+}
+.gotcha-severity {
+  font-size: var(--fs-xs); font-weight: 700;
+  padding: 3px 10px; border-radius: 5px; display: inline-block;
+}
+.sev-critical { background: rgba(244,63,94,0.15); color: #fb7185; border: 1px solid rgba(244,63,94,0.3); }
+.sev-high     { background: rgba(245,158,11,0.15); color: var(--amber); border: 1px solid rgba(245,158,11,0.3); }
+.sev-medium   { background: rgba(234,179,8,0.12);  color: #facc15; border: 1px solid rgba(234,179,8,0.3); }
+.gotcha-body  { font-size: var(--fs-sm); color: var(--text); line-height: 1.75; }
+.gotcha-body code {
+  background: #060d1a; border: 1px solid #2a3f5a;
+  padding: 2px 7px; border-radius: 4px;
+  color: #67e8f9; font-family: 'Cascadia Code','Fira Code','Courier New',monospace;
+  font-size: var(--fs-xs); font-weight: 600;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 520px) {
+  .kpi-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .kpi-grid .kpi-card:last-child { grid-column: 1/-1; }
+  .hero { padding: 64px 18px 24px; }
+  .content-wrap { padding: 0 18px; }
+  .section-header { padding: 28px 18px 10px; }
+  .section-sub { padding: 0 18px 16px; }
+  .card { padding: 18px; }
+  .wf-node { min-width: 130px; max-width: 160px; padding: 10px 14px; }
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- HOME SECTION -->
+  <section id="sec-home" class="active">
+    <!-- Install Banner -->
+    <div class="install-banner" id="installBanner">
+      <div>
+        <div class="install-text">📱 Install as App</div>
+        <div class="install-sub">Add to home screen for offline access</div>
+      </div>
+      <button class="btn btn-secondary" id="installBtn" style="font-size:var(--fs-xs);padding:8px 14px">Install</button>
+    </div>
+
+    <div class="hero">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Automation Guide · n8n + Google Sheets + Gmail
+      </div>
+      <h1>n8n Invoice Sales Follow-Up System</h1>
+      <p>Stop chasing payments manually. Build a fully automated invoice follow-up system that sends reminders, escalates overdue invoices, and marks payments — all on autopilot for freelancers and agencies.</p>
+      <div class="hero-btns">
+        <button class="btn btn-primary" onclick="switchTab('workflow')">
+          <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          View Workflow
+        </button>
+        <button class="btn btn-secondary" onclick="switchTab('build')">📘 Build Guide</button>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-num" data-target="8">0</div>
+          <div class="kpi-label">hrs/month saved</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num" data-target="94">0</div>
+          <div class="kpi-label">% payment rate</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num" data-target="3">0</div>
+          <div class="kpi-label">reminder tiers</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-wrap" style="padding-bottom:20px">
+      <div class="section-header" style="padding-left:0">What is This System?</div>
+
+      <div class="card">
+        <div class="card-title"><span class="icon" style="background:rgba(99,102,241,0.15)">🤖</span>What is n8n?</div>
+        <p style="font-size:var(--fs-sm);color:var(--text);line-height:1.75">n8n is a free, open-source workflow automation tool that connects apps and services visually — no heavy coding needed. Think Zapier, but self-hostable and far more powerful. It uses "nodes" that trigger, fetch, filter, transform, and send data between systems like Google Sheets, Gmail, Slack, and hundreds of APIs.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="icon" style="background:rgba(244,63,94,0.15)">😤</span>The Freelancer Problem</div>
+        <p style="font-size:var(--fs-sm);color:var(--text);line-height:1.75;margin-bottom:14px">You send an invoice. Then wait. Then awkwardly email again. Then feel guilty. Meanwhile cash flow suffers, client relationships get tense, and you spend hours doing admin instead of actual work. This is a solved problem — you just need the right automation.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:var(--fs-xs)">
+          <div style="background:rgba(244,63,94,0.08);border:1px solid rgba(244,63,94,0.2);border-radius:8px;padding:10px">❌ Manual follow-ups<br><span style="color:var(--text3)">Inconsistent, forgotten</span></div>
+          <div style="background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.2);border-radius:8px;padding:10px">✅ Auto reminders<br><span style="color:var(--text3)">On schedule, every time</span></div>
+          <div style="background:rgba(244,63,94,0.08);border:1px solid rgba(244,63,94,0.2);border-radius:8px;padding:10px">❌ Awkward conversations<br><span style="color:var(--text3)">Damages relationships</span></div>
+          <div style="background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.2);border-radius:8px;padding:10px">✅ Professional tone<br><span style="color:var(--text3)">Templated, consistent</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="icon" style="background:rgba(6,182,212,0.15)">⚙️</span>How It Works</div>
+        <p style="font-size:var(--fs-sm);color:var(--text);line-height:1.75">Every morning at 9 AM, n8n reads your Google Sheet of invoices, calculates which ones are overdue and by how many days, routes them into reminder tiers (7/14/30+ days), sends the appropriate Gmail, updates the sheet status, and when a client pays via a webhook URL — marks it as paid automatically.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKFLOW SECTION -->
+  <section id="sec-workflow">
+    <div class="section-header">Visual Workflow Diagram</div>
+    <div class="section-sub">Complete automation flow — from daily trigger to payment confirmation</div>
+
+    <div class="content-wrap">
+      <div class="card">
+        <div style="overflow-x:auto">
+          <div class="workflow" style="min-width:320px">
+
+            <!-- Trigger -->
+            <div class="wf-node trigger">⏰ Daily 9 AM Cron Trigger</div>
+            <div class="wf-arrow-v"></div>
+
+            <!-- Read Sheet -->
+            <div class="wf-node data">📊 Read Google Sheets<br><small>Invoice Data</small></div>
+            <div class="wf-arrow-v"></div>
+
+            <!-- Calculate -->
+            <div class="wf-node logic">🔢 Function Node<br><small>Calculate Overdue Days</small></div>
+            <div class="wf-arrow-v"></div>
+
+            <!-- Filter -->
+            <div class="wf-node logic">🔍 Filter Unpaid<br><small>Status ≠ Paid</small></div>
+            <div class="wf-arrow-v"></div>
+
+            <!-- Switch -->
+            <div class="wf-node logic" style="min-width:150px">🔀 Switch Node<br><small>Route by Overdue Tier</small></div>
+            <div style="display:flex;align-items:flex-start;gap:0;justify-content:center;width:100%">
+              <!-- left lines -->
+              <div style="display:flex;flex-direction:column;align-items:center;width:110px">
+                <div style="width:2px;height:20px;background:var(--amber)"></div>
+                <div style="font-size:var(--fs-xs);color:var(--amber);background:rgba(245,158,11,0.15);padding:3px 10px;border-radius:5px;border:1px solid var(--amber);font-weight:700">7-14 days</div>
+                <div style="width:2px;height:16px;background:var(--amber)"></div>
+                <div class="wf-node email">📧 1st Reminder<br>Gmail Send</div>
+              </div>
+              <!-- center -->
+              <div style="display:flex;flex-direction:column;align-items:center;width:120px">
+                <div style="width:2px;height:20px;background:var(--rose)"></div>
+                <div style="font-size:var(--fs-xs);color:var(--rose);background:rgba(244,63,94,0.15);padding:3px 10px;border-radius:5px;border:1px solid var(--rose);font-weight:700">14-30 days</div>
+                <div style="width:2px;height:16px;background:var(--rose)"></div>
+                <div class="wf-node alert">📧 2nd Reminder<br>Stronger Tone</div>
+              </div>
+              <!-- right -->
+              <div style="display:flex;flex-direction:column;align-items:center;width:110px">
+                <div style="width:2px;height:20px;background:#dc2626"></div>
+                <div style="font-size:var(--fs-xs);color:#f87171;background:rgba(220,38,38,0.15);padding:3px 10px;border-radius:5px;border:1px solid #dc2626;font-weight:700">30+ days</div>
+                <div style="width:2px;height:16px;background:#dc2626"></div>
+                <div class="wf-node alert">🚨 Escalation<br>Alert Freelancer</div>
+              </div>
+            </div>
+
+            <div style="display:flex;align-items:flex-start;gap:0;justify-content:center;width:100%;margin-top:0">
+              <div style="width:110px;display:flex;flex-direction:column;align-items:center">
+                <div style="width:2px;height:16px;background:var(--border)"></div>
+              </div>
+              <div style="width:120px;display:flex;flex-direction:column;align-items:center">
+                <div style="width:2px;height:16px;background:var(--border)"></div>
+              </div>
+              <div style="width:110px;display:flex;flex-direction:column;align-items:center">
+                <div style="width:2px;height:16px;background:var(--border)"></div>
+              </div>
+            </div>
+
+            <!-- Converge update -->
+            <div class="wf-node update">📝 Update Sheet Status<br><small>Set Reminder Level</small></div>
+            <div class="wf-arrow-v"></div>
+
+            <!-- PAID PATH separator -->
+            <div style="width:100%;text-align:center;font-size:var(--fs-xs);color:var(--text2);padding:6px 0;letter-spacing:1.5px;text-transform:uppercase;font-weight:700">— Parallel: Payment Path —</div>
+            <div class="wf-arrow-v"></div>
+
+            <div class="wf-node webhook">🔗 Receive Webhook<br><small>Client Pays via Link</small></div>
+            <div class="wf-arrow-v"></div>
+
+            <div class="wf-node logic">✅ Validate Invoice ID</div>
+            <div class="wf-arrow-v"></div>
+
+            <div class="wf-node update">💚 Mark as Paid<br><small>Update Sheet Row</small></div>
+
+            <div style="display:flex;gap:20px;margin-top:0;justify-content:center">
+              <div style="display:flex;flex-direction:column;align-items:center">
+                <div style="width:2px;height:16px;background:var(--emerald)"></div>
+                <div class="wf-node success">✔️ 200 Success</div>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:center">
+                <div style="width:2px;height:16px;background:var(--rose)"></div>
+                <div class="wf-node error">❌ 404 Error</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📋 Node Legend</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;font-size:var(--fs-xs)">
+          <span class="tag tag-green">Trigger</span>
+          <span class="tag tag-cyan">Data / Sheets</span>
+          <span class="tag tag-amber">Logic / Filter</span>
+          <span class="tag tag-indigo">Email / Gmail</span>
+          <span class="tag tag-rose">Alert / Escalation</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">💡 Freelancer Simulation</div>
+        <table>
+          <thead><tr><th>Client</th><th>Invoice</th><th>Due Date</th><th>Days Over</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Acme Corp</td><td>#INV-001</td><td>Jan 20</td><td>10 days</td><td><span class="tag tag-amber">1st Reminder</span></td></tr>
+            <tr><td>BlueSky Ltd</td><td>#INV-002</td><td>Jan 10</td><td>20 days</td><td><span class="tag tag-rose">2nd Reminder</span></td></tr>
+            <tr><td>TechFlow</td><td>#INV-003</td><td>Dec 28</td><td>33 days</td><td><span class="tag tag-rose" style="background:rgba(220,38,38,0.15);color:#f87171">Escalated</span></td></tr>
+            <tr><td>Nova Studio</td><td>#INV-004</td><td>Feb 1</td><td>0 days</td><td><span class="tag tag-green">Paid ✓</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUILD GUIDE SECTION -->
+  <section id="sec-build">
+    <div class="section-header">Step-by-Step Build Guide</div>
+    <div class="section-sub">From zero to fully automated invoice system</div>
+
+    <div class="content-wrap">
+      <div class="card">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <div class="step-title">Create Google Sheet Structure</div>
+            <div class="step-body">Create a Google Sheet with these columns: <code style="background:#060d1a;border:1px solid #2a3f5a;padding:2px 7px;border-radius:5px;font-size:var(--fs-xs);color:#67e8f9;font-family:monospace">Invoice_ID | Client_Name | Client_Email | Amount | Due_Date | Status | Reminder_Level | Last_Reminder_Date</code>. Set Status to "Unpaid" for new entries. Share the sheet with your n8n service account email to grant API access.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <div class="step-title">Set Up Cron Trigger</div>
+            <div class="step-body">In n8n, create a new workflow. Add a "Cron" trigger node. Set the expression to <code style="background:#060d1a;border:1px solid #2a3f5a;padding:2px 7px;border-radius:5px;font-size:var(--fs-xs);color:#67e8f9;font-family:monospace">0 9 * * *</code> for every day at 9 AM. This fires the automation once daily on weekdays or every day based on your preference.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <div class="step-title">Add Google Sheets Node</div>
+            <div class="step-body">Add a "Google Sheets" node. Connect via OAuth2. Set Operation to "Read Rows", select your Sheet ID and tab name. Configure it to return all rows with the header row treated as column names. This outputs an array of invoice objects.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <div class="step-title">Add Function Node for Overdue Calculation</div>
+            <div class="step-body">Add a "Code" node (JavaScript). Loop through items, parse Due_Date, calculate days overdue from today. Attach <code style="background:#060d1a;border:1px solid #2a3f5a;padding:2px 7px;border-radius:5px;font-size:var(--fs-xs);color:#67e8f9;font-family:monospace">daysOverdue</code> to each item. Filter out paid invoices and those not yet due. Return only actionable overdue invoices.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-content">
+            <div class="step-title">Add Switch Node for Tier Routing</div>
+            <div class="step-body">Add a "Switch" node. Create 3 routes: Route 1 — <code style="background:#060d1a;border:1px solid #2a3f5a;padding:2px 7px;border-radius:5px;font-size:var(--fs-xs);color:#67e8f9;font-family:monospace">daysOverdue >= 7 && daysOverdue < 14</code>, Route 2 — <code style="background:#060d1a;border:1px solid #2a3f5a;padding:2px 7px;border-radius:5px;font-size:var(--fs-xs);color:#67e8f9;font-family:monospace">daysOverdue >= 14 && daysOverdue < 30</code>, Route 3 — <code style="background:#060d1a;border:1px solid #2a3f5a;padding:2px 7px;border-radius:5px;font-size:var(--fs-xs);color:#67e8f9;font-family:monospace">daysOverdue >= 30</code>. Each route connects to a different Gmail node.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">6</div>
+          <div class="step-content">
+            <div class="step-title">Gmail Nodes Setup</div>
+            <div class="step-body">Add 3 "Gmail" nodes (one per tier). Connect via OAuth2. In each node, set To: <code style="background:#060d1a;border:1px solid #2a3f5a;padding:2px 7px;border-radius:5px;font-size:var(--fs-xs);color:#67e8f9;font-family:monospace">{{$json.Client_Email}}</code>, Subject and Body using template expressions pulling from the invoice data. Each tier should use progressively firmer email copy.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">7</div>
+          <div class="step-content">
+            <div class="step-title">Escalation Logic</div>
+            <div class="step-body">For Route 3 (30+ days), connect an additional "Gmail" node that sends you (the freelancer) an alert email with the client name, amount, and days overdue. Optionally add a Slack node or SMS node here. This is your personal escalation trigger to call the client directly.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">8</div>
+          <div class="step-content">
+            <div class="step-title">Webhook for Paid Invoices</div>
+            <div class="step-body">Add a "Webhook" trigger node (separate workflow). n8n gives you a URL like <code style="background:#060d1a;border:1px solid #2a3f5a;padding:2px 7px;border-radius:5px;font-size:var(--fs-xs);color:#67e8f9;font-family:monospace">https://your-n8n.com/webhook/invoice-paid</code>. Clients or your payment processor (Stripe, PayPal) POST to this URL with invoice_id when payment is received. Add validation to confirm the ID exists in your sheet.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">9</div>
+          <div class="step-content">
+            <div class="step-title">Update Sheet Status</div>
+            <div class="step-body">After sending each email, add a "Google Sheets" node set to "Update Row". Use the row number to find the correct invoice, update Status to "Reminder Sent", increment Reminder_Level, and set Last_Reminder_Date to today. For the paid webhook, update Status to "Paid" and return a 200 JSON response.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🗂️ Overdue Tier System</div>
+        <div class="tier t1">
+          <div class="tier-days" style="color:var(--amber)">7–13d</div>
+          <div class="tier-info">
+            <div class="tier-name">First Reminder</div>
+            <div class="tier-action">Friendly nudge — "Just a reminder your invoice is due"</div>
+          </div>
+          <span class="tag tag-amber">Tier 1</span>
+        </div>
+        <div class="tier t2">
+          <div class="tier-days" style="color:var(--rose)">14–29d</div>
+          <div class="tier-info">
+            <div class="tier-name">Second Reminder</div>
+            <div class="tier-action">Firm tone — "This invoice is now 2 weeks overdue"</div>
+          </div>
+          <span class="tag tag-rose">Tier 2</span>
+        </div>
+        <div class="tier t3">
+          <div class="tier-days" style="color:#f87171">30+d</div>
+          <div class="tier-info">
+            <div class="tier-name">Escalation</div>
+            <div class="tier-action">Final notice + alert you to call — legal action mentioned</div>
+          </div>
+          <span class="tag tag-rose" style="background:rgba(220,38,38,0.15);color:#f87171">Tier 3</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CODE SECTION -->
+  <section id="sec-code">
+    <div class="section-header">Code Snippets</div>
+    <div class="section-sub">Copy-paste ready code for your n8n nodes</div>
+
+    <div class="content-wrap">
+      <div class="card">
+        <div class="card-title">🔢 Overdue Calculation (Function Node)</div>
+        <div class="code-label">n8n Code Node — JavaScript</div>
+        <pre>const today = new Date();
+today.setHours(0, 0, 0, 0);
+
+const results = [];
+
+for (const item of $input.all()) {
+  const invoice = item.json;
+
+  // Skip already paid invoices
+  if (invoice.Status === 'Paid') continue;
+
+  const dueDate = new Date(invoice.Due_Date);
+  dueDate.setHours(0, 0, 0, 0);
+
+  const msPerDay = 1000 * 60 * 60 * 24;
+  const daysOverdue = Math.floor(
+    (today - dueDate) / msPerDay
+  );
+
+  // Only process if actually overdue
+  if (daysOverdue < 7) continue;
+
+  results.push({
+    json: {
+      ...invoice,
+      daysOverdue,
+      overdueAmount: parseFloat(invoice.Amount),
+      tierLabel:
+        daysOverdue >= 30 ? 'Escalation' :
+        daysOverdue >= 14 ? 'Second Reminder' :
+        'First Reminder'
+    }
+  });
+}
+
+return results;</pre>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📧 Email Template — First Reminder</div>
+        <div class="code-label">Gmail Node — Body (HTML)</div>
+        <pre>Subject: Friendly Reminder: Invoice #{{$json.Invoice_ID}} Due
+
+Hi {{$json.Client_Name}},
+
+I hope everything is going well! I wanted to send a 
+quick, friendly reminder that Invoice #{{$json.Invoice_ID}} 
+for ${{$json.Amount}} was due on {{$json.Due_Date}}.
+
+If you've already processed this payment, please 
+disregard this message — and thank you!
+
+If you have any questions about the invoice, 
+feel free to reply to this email.
+
+Payment can be made via:
+→ Bank Transfer: [Your Details]
+→ PayPal: [Your Link]
+→ Stripe: [Your Link]
+
+Thank you for your business!
+
+Best regards,
+[Your Name]</pre>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🚨 Email Template — Escalation (30+ days)</div>
+        <div class="code-label">Gmail Node — Body</div>
+        <pre>Subject: FINAL NOTICE: Invoice #{{$json.Invoice_ID}} 
+  — {{$json.daysOverdue}} Days Overdue
+
+Dear {{$json.Client_Name}},
+
+This is a final notice regarding Invoice 
+#{{$json.Invoice_ID}} for ${{$json.overdueAmount}}, 
+which is now {{$json.daysOverdue}} days past due.
+
+Despite previous reminders sent on:
+- 7 days overdue (Reminder 1)
+- 14 days overdue (Reminder 2)
+
+This invoice remains unpaid. We ask that you 
+settle this balance within 48 hours to avoid 
+further action.
+
+If payment cannot be made immediately, please 
+contact us to arrange a payment plan.
+
+Best regards,
+[Your Name / Company]</pre>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🔗 Webhook Payload — Payment Received</div>
+        <div class="code-label">POST /webhook/invoice-paid — JSON Body</div>
+        <pre>{
+  "invoice_id": "INV-001",
+  "client_name": "Acme Corp",
+  "amount_paid": 2500.00,
+  "currency": "USD",
+  "payment_method": "stripe",
+  "payment_date": "2025-02-15T14:30:00Z",
+  "stripe_payment_intent": "pi_3OxY..."
+}
+
+// n8n Webhook Response (200 OK):
+{
+  "status": "success",
+  "message": "Invoice INV-001 marked as Paid",
+  "updated_at": "2025-02-15T14:30:05Z"
+}
+
+// n8n Webhook Response (404 Not Found):
+{
+  "status": "error",
+  "message": "Invoice ID not found in system"
+}</pre>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📊 Google Sheet Update Node Config</div>
+        <div class="code-label">Google Sheets Node — Update Row settings</div>
+        <pre>Operation: Update
+Sheet ID: {{YOUR_SHEET_ID}}
+Range: Sheet1!A:H
+Data Mode: Define Below
+
+Columns to Update:
+- Status          → "Reminder Sent"
+- Reminder_Level  → ={{$json.Reminder_Level + 1}}
+- Last_Reminder_Date → ={{new Date().toISOString().split('T')[0]}}
+
+Row Matching:
+- Match Column: Invoice_ID
+- Match Value:  ={{$json.Invoice_ID}}</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROI SECTION -->
+  <section id="sec-roi">
+    <div class="section-header">ROI & Advanced Features</div>
+    <div class="section-sub">Why this automation pays for itself in week one</div>
+
+    <div class="content-wrap">
+      <div class="roi-grid">
+        <div class="roi-card a">
+          <div style="font-size:var(--fs-xs);color:var(--text2);font-weight:700;text-transform:uppercase;letter-spacing:0.4px">Time Saved</div>
+          <div class="roi-num" style="color:var(--indigo-light)" data-target="8">0</div>
+          <div class="roi-desc">hours per month on invoice chasing and follow-up emails</div>
+        </div>
+        <div class="roi-card b">
+          <div style="font-size:var(--fs-xs);color:var(--text2);font-weight:700;text-transform:uppercase;letter-spacing:0.4px">Payment Rate</div>
+          <div class="roi-num" style="color:var(--emerald)" data-target="94">0</div>
+          <div class="roi-desc">% of invoices collected within 30 days vs 71% without automation</div>
+        </div>
+        <div class="roi-card c">
+          <div style="font-size:var(--fs-xs);color:var(--text2);font-weight:700;text-transform:uppercase;letter-spacing:0.4px">Days to Pay</div>
+          <div class="roi-num" style="color:var(--amber)" data-target="12">0</div>
+          <div class="roi-desc">average days to payment (down from 28 days manually)</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <div class="card-title">💸 Cash Flow Impact</div>
+        <p style="font-size:var(--fs-sm);color:var(--text);line-height:1.75;margin-bottom:14px">For a freelancer with 10 active clients at average $2,000/invoice: reducing average payment time from 28 to 12 days frees up approximately <strong style="color:var(--emerald)">$20,000 in working capital</strong> each month. That's money you can reinvest, pay yourself with, or cover expenses without stress.</p>
+        <div style="background:#060d1a;border-radius:8px;padding:14px 16px;font-size:var(--fs-xs);border:1px solid #2a3f5a">
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px"><span style="color:var(--text3)">Without automation:</span><span style="color:var(--rose)">28 days avg payment</span></div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px"><span style="color:var(--text3)">With automation:</span><span style="color:var(--emerald)">12 days avg payment</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:var(--text3)">Cash flow improvement:</span><span style="color:var(--indigo-light);font-weight:700">+57% faster</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🚀 Advanced Improvements</div>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="feature-icon">💬</div>
+            <div class="feature-title">SMS Integration</div>
+            <div class="feature-desc">Connect Twilio node to send SMS reminders for Tier 2+ overdue. Clients check texts 98% of the time.</div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">📢</div>
+            <div class="feature-title">Slack Alerts</div>
+            <div class="feature-desc">Post to a #overdue-invoices Slack channel when an invoice hits 30 days. Visible to your whole team.</div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🏷️</div>
+            <div class="feature-title">CRM Tagging</div>
+            <div class="feature-desc">Connect HubSpot or Notion. Auto-tag clients as "Payment Risk" for future vetting or contract terms.</div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🌐</div>
+            <div class="feature-title">Client Portal</div>
+            <div class="feature-desc">Build a simple payment page with a unique link per invoice. Track when clients open it via n8n webhook.</div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">📈</div>
+            <div class="feature-title">SaaS Monetization</div>
+            <div class="feature-desc">Package this as a $29/month tool for other freelancers. n8n self-hosted + white-label domain = product.</div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🤖</div>
+            <div class="feature-title">AI Email Tone</div>
+            <div class="feature-desc">Use OpenAI node to personalize each reminder based on client history and relationship score.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🛠️ Tech Stack Required</div>
+        <table>
+          <thead><tr><th>Tool</th><th>Purpose</th><th>Cost</th></tr></thead>
+          <tbody>
+            <tr><td>n8n (self-hosted)</td><td>Workflow automation engine</td><td><span class="tag tag-green">Free</span></td></tr>
+            <tr><td>Google Sheets</td><td>Invoice database</td><td><span class="tag tag-green">Free</span></td></tr>
+            <tr><td>Gmail API</td><td>Sending reminder emails</td><td><span class="tag tag-green">Free</span></td></tr>
+            <tr><td>VPS / Railway</td><td>Hosting n8n server</td><td><span class="tag tag-amber">~$5/mo</span></td></tr>
+            <tr><td>Twilio (optional)</td><td>SMS reminders</td><td><span class="tag tag-amber">Pay-per-use</span></td></tr>
+            <tr><td>Stripe (optional)</td><td>Payment + webhook trigger</td><td><span class="tag tag-amber">2.9% + 30¢</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card" style="background:linear-gradient(135deg,rgba(99,102,241,0.1),rgba(6,182,212,0.08));border-color:rgba(99,102,241,0.3)">
+        <div class="card-title">🎯 Get Started Today</div>
+        <p style="font-size:var(--fs-sm);color:var(--text);line-height:1.75;margin-bottom:18px">This system takes 2–4 hours to set up from scratch, even without n8n experience. The payoff is hours per month saved, faster payments, and a professional image that builds client trust. Start with the Google Sheet structure, then build one node at a time.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a href="https://n8n.io" target="_blank" class="btn btn-primary" style="font-size:var(--fs-xs);padding:10px 18px">n8n.io →</a>
+          <button class="btn btn-secondary" onclick="switchTab('build')" style="font-size:var(--fs-xs);padding:10px 18px">View Build Steps</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SETUP SECTION -->
+  <section id="sec-setup">
+    <div class="section-header">Real n8n Setup Guide</div>
+    <div class="section-sub">Importable JSON · OAuth2 Credentials · Docker/Railway · Error Handling</div>
+
+    <div class="content-wrap">
+
+      <!-- SUB TABS -->
+      <div class="sub-tabs" id="subTabs">
+        <button class="sub-tab active" onclick="switchSubTab('json')">📦 JSON</button>
+        <button class="sub-tab" onclick="switchSubTab('creds')">🔐 Credentials</button>
+        <button class="sub-tab" onclick="switchSubTab('env')">🖥️ Environment</button>
+        <button class="sub-tab" onclick="switchSubTab('errors')">🛡️ Errors</button>
+        <button class="sub-tab" onclick="switchSubTab('fixes')">🔧 Gotchas</button>
+      </div>
+
+      <!-- JSON SUB-SECTION -->
+      <div class="sub-section active" id="sub-json">
+
+        <div class="card" style="border-color:rgba(99,102,241,0.4);background:linear-gradient(135deg,rgba(99,102,241,0.08),rgba(6,182,212,0.05))">
+          <div class="card-title">📦 How to Import</div>
+          <p style="font-size:var(--fs-sm);color:var(--text);line-height:1.75;margin-bottom:14px">Copy the JSON below → Open n8n → Click <strong style="color:var(--indigo-light)">⋮ Menu → Import from JSON</strong> → Paste → Click Import. Then set your credentials (Google Sheets + Gmail OAuth2) on each node that shows a red warning badge.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <span class="tag tag-amber">Replace YOUR_SHEET_ID</span>
+            <span class="tag tag-rose">Replace YOUR_EMAIL</span>
+            <span class="tag tag-cyan">Set OAuth2 credentials</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px">
+            <div class="card-title" style="margin-bottom:0">Workflow 1 — Daily Invoice Follow-Up</div>
+            <button class="copy-btn" onclick="copyCode('wf1json')">📋 Copy JSON</button>
+          </div>
+          <div class="code-label">n8n Import JSON · paste into n8n → Import from JSON</div>
+          <div class="code-label" style="margin-bottom:6px">✅ CORRECTED v2: scheduleTrigger · ={{ }} expressions · deduplication · date parser · empty sheet guard · Sheets v4 __rl format</div>
+          <pre id="wf1json">{
+  "name": "Invoice Follow-Up Daily (v2 Corrected)",
+  "nodes": [
+    {
+      "id": "node_schedule",
+      "name": "Daily 9AM Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1,
+      "position": [240, 300],
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "hours", "hoursInterval": 24, "triggerAtHour": 9, "triggerAtMinute": 0 }]
+        }
+      }
+    },
+    {
+      "id": "node_sheets_read",
+      "name": "Read Invoice Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [460, 300],
+      "credentials": { "googleSheetsOAuth2Api": { "id": "REPLACE_AFTER_IMPORT", "name": "Google Sheets OAuth2" } },
+      "parameters": {
+        "operation": "read",
+        "documentId": { "__rl": true, "value": "YOUR_SHEET_ID", "mode": "id" },
+        "sheetName":  { "__rl": true, "value": "Sheet1", "mode": "name" },
+        "options": { "headerRow": 1, "firstDataRow": 2 }
+      }
+    },
+    {
+      "id": "node_guard",
+      "name": "Guard Sheet Not Empty",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [680, 300],
+      "parameters": {
+        "conditions": {
+          "conditions": [{
+            "leftValue": "={{ $input.all().length }}",
+            "rightValue": 0,
+            "operator": { "type": "number", "operation": "gt" }
+          }]
+        }
+      }
+    },
+    {
+      "id": "node_code_filter",
+      "name": "Calculate Overdue + Deduplicate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [900, 220],
+      "parameters": {
+        "jsCode": "// v2 CORRECTED CODE NODE\n// Fixes: date formats, deduplication, expression safety\n\nconst today = new Date();\ntoday.setHours(0,0,0,0);\nconst COOLDOWN_HOURS = 48;\n\nfunction parseDate(val) {\n  if (!val) return null;\n  const s = String(val).trim();\n  // Google Sheets serial number\n  if (/^\\d{4,5}$/.test(s)) {\n    const utc = new Date(Date.UTC(1899,11,30));\n    utc.setUTCDate(utc.getUTCDate() + parseInt(s));\n    return utc;\n  }\n  // DD/MM/YYYY\n  if (/^\\d{1,2}\\/\\d{1,2}\\/\\d{4}$/.test(s)) {\n    const [d,m,y] = s.split('/');\n    return new Date(y+'-'+m.padStart(2,'0')+'-'+d.padStart(2,'0'));\n  }\n  // ISO YYYY-MM-DD (preferred)\n  return new Date(s);\n}\n\nconst results = [];\n\nfor (const item of $input.all()) {\n  const inv = item.json;\n\n  // Skip paid - trim + case insensitive\n  if (String(inv.Status||'').trim().toLowerCase() === 'paid') continue;\n\n  // Parse and validate date\n  const due = parseDate(inv.Due_Date);\n  if (!due || isNaN(due.getTime())) continue;\n  due.setHours(0,0,0,0);\n\n  const daysOverdue = Math.floor((today - due) / 86400000);\n  if (daysOverdue < 7) continue;\n\n  // DEDUPLICATION: skip if sent within cooldown\n  if (inv.Last_Reminder_Date) {\n    const lastSent = new Date(inv.Last_Reminder_Date);\n    if (!isNaN(lastSent.getTime())) {\n      const hoursSince = (today - lastSent) / 3600000;\n      if (hoursSince < COOLDOWN_HOURS) continue;\n    }\n  }\n\n  const tier = daysOverdue >= 30 ? 3 : daysOverdue >= 14 ? 2 : 1;\n\n  // Explicit field mapping - no spread operator (safer in n8n)\n  results.push({ json: {\n    Invoice_ID:        String(inv.Invoice_ID||'').trim(),\n    Client_Name:       inv.Client_Name,\n    Client_Email:      inv.Client_Email,\n    Amount:            inv.Amount,\n    Due_Date:          inv.Due_Date,\n    Status:            inv.Status,\n    daysOverdue,\n    tier\n  }});\n}\nreturn results;"
+      }
+    },
+    {
+      "id": "node_switch",
+      "name": "Route by Tier",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3,
+      "position": [1120, 220],
+      "parameters": {
+        "mode": "rules",
+        "rules": {
+          "values": [
+            { "outputKey": "tier1", "conditions": { "conditions": [{ "leftValue": "={{ $json.tier }}", "rightValue": 1, "operator": { "type": "number", "operation": "equals" } }] } },
+            { "outputKey": "tier2", "conditions": { "conditions": [{ "leftValue": "={{ $json.tier }}", "rightValue": 2, "operator": { "type": "number", "operation": "equals" } }] } },
+            { "outputKey": "tier3", "conditions": { "conditions": [{ "leftValue": "={{ $json.tier }}", "rightValue": 3, "operator": { "type": "number", "operation": "equals" } }] } }
+          ]
+        },
+        "options": { "fallbackOutput": "none" }
+      }
+    },
+    {
+      "id": "node_gmail_1",
+      "name": "Send 1st Reminder",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2,
+      "position": [1340, 80],
+      "credentials": { "gmailOAuth2": { "id": "REPLACE_AFTER_IMPORT", "name": "Gmail OAuth2" } },
+      "parameters": {
+        "operation": "send",
+        "sendTo": "={{ $json.Client_Email }}",
+        "subject": "={{ 'Friendly Reminder: Invoice #' + $json.Invoice_ID + ' is Overdue' }}",
+        "message": "={{ 'Hi ' + $json.Client_Name + ',\n\nThis is a friendly reminder that Invoice #' + $json.Invoice_ID + ' for $' + $json.Amount + ' was due on ' + $json.Due_Date + ' and is now ' + $json.daysOverdue + ' days overdue.\n\nPlease arrange payment at your earliest convenience.\n\nThank you,\nYOUR_NAME_HERE' }}",
+        "options": { "appendAttribution": false }
+      }
+    },
+    {
+      "id": "node_gmail_2",
+      "name": "Send 2nd Reminder",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2,
+      "position": [1340, 240],
+      "credentials": { "gmailOAuth2": { "id": "REPLACE_AFTER_IMPORT", "name": "Gmail OAuth2" } },
+      "parameters": {
+        "operation": "send",
+        "sendTo": "={{ $json.Client_Email }}",
+        "subject": "={{ 'OVERDUE: Invoice #' + $json.Invoice_ID + ' — ' + $json.daysOverdue + ' Days Past Due' }}",
+        "message": "={{ 'Dear ' + $json.Client_Name + ',\n\nDespite our previous reminder, Invoice #' + $json.Invoice_ID + ' for $' + $json.Amount + ' remains unpaid at ' + $json.daysOverdue + ' days overdue.\n\nPlease settle this balance within 5 business days to avoid further escalation.\n\nRegards,\nYOUR_NAME_HERE' }}",
+        "options": { "appendAttribution": false }
+      }
+    },
+    {
+      "id": "node_gmail_3",
+      "name": "Send Escalation",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2,
+      "position": [1340, 400],
+      "credentials": { "gmailOAuth2": { "id": "REPLACE_AFTER_IMPORT", "name": "Gmail OAuth2" } },
+      "parameters": {
+        "operation": "send",
+        "sendTo": "={{ $json.Client_Email }}",
+        "subject": "={{ 'FINAL NOTICE: Invoice #' + $json.Invoice_ID + ' — Immediate Action Required' }}",
+        "message": "={{ 'Dear ' + $json.Client_Name + ',\n\nThis is a final notice. Invoice #' + $json.Invoice_ID + ' for $' + $json.Amount + ' is ' + $json.daysOverdue + ' days overdue. Failure to pay within 48 hours may result in formal collection action.\n\nYOUR_NAME_HERE' }}",
+        "options": { "appendAttribution": false }
+      }
+    },
+    {
+      "id": "node_gmail_alert",
+      "name": "Alert Freelancer",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2,
+      "position": [1560, 400],
+      "credentials": { "gmailOAuth2": { "id": "REPLACE_AFTER_IMPORT", "name": "Gmail OAuth2" } },
+      "parameters": {
+        "operation": "send",
+        "sendTo": "YOUR_EMAIL@gmail.com",
+        "subject": "={{ '\ud83d\udea8 Action Required: ' + $json.Client_Name + ' — $' + $json.Amount + ' overdue ' + $json.daysOverdue + ' days' }}",
+        "message": "={{ 'Client ' + $json.Client_Name + ' has not paid Invoice #' + $json.Invoice_ID + ' ($' + $json.Amount + ') for ' + $json.daysOverdue + ' days. Consider calling them directly.' }}",
+        "options": { "appendAttribution": false }
+      }
+    },
+    {
+      "id": "node_sheets_update",
+      "name": "Update Sheet Status",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [1780, 240],
+      "credentials": { "googleSheetsOAuth2Api": { "id": "REPLACE_AFTER_IMPORT", "name": "Google Sheets OAuth2" } },
+      "parameters": {
+        "operation": "update",
+        "documentId": { "__rl": true, "value": "YOUR_SHEET_ID", "mode": "id" },
+        "sheetName":  { "__rl": true, "value": "Sheet1", "mode": "name" },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Invoice_ID":         "={{ $json.Invoice_ID }}",
+            "Status":             "Reminder Sent",
+            "Reminder_Level":     "={{ $json.tier }}",
+            "Last_Reminder_Date": "={{ new Date().toISOString().split('T')[0] }}"
+          },
+          "matchingColumns": ["Invoice_ID"]
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Daily 9AM Trigger": {
+      "main": [[{ "node": "Read Invoice Sheet", "type": "main", "index": 0 }]]
+    },
+    "Read Invoice Sheet": {
+      "main": [[{ "node": "Guard Sheet Not Empty", "type": "main", "index": 0 }]]
+    },
+    "Guard Sheet Not Empty": {
+      "main": [
+        [{ "node": "Calculate Overdue + Deduplicate", "type": "main", "index": 0 }],
+        []
+      ]
+    },
+    "Calculate Overdue + Deduplicate": {
+      "main": [[{ "node": "Route by Tier", "type": "main", "index": 0 }]]
+    },
+    "Route by Tier": {
+      "main": [
+        [{ "node": "Send 1st Reminder", "type": "main", "index": 0 }],
+        [{ "node": "Send 2nd Reminder", "type": "main", "index": 0 }],
+        [{ "node": "Send Escalation",   "type": "main", "index": 0 }]
+      ]
+    },
+    "Send 1st Reminder": { "main": [[{ "node": "Update Sheet Status", "type": "main", "index": 0 }]] },
+    "Send 2nd Reminder": { "main": [[{ "node": "Update Sheet Status", "type": "main", "index": 0 }]] },
+    "Send Escalation":   { "main": [[{ "node": "Alert Freelancer",    "type": "main", "index": 0 }]] },
+    "Alert Freelancer":  { "main": [[{ "node": "Update Sheet Status", "type": "main", "index": 0 }]] }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" },
+  "_notes": "AFTER IMPORT: 1) Re-link all credentials (search REPLACE_AFTER_IMPORT). 2) Replace YOUR_SHEET_ID in both Sheets nodes. 3) Replace YOUR_EMAIL@gmail.com in Alert node. 4) Replace YOUR_NAME_HERE in all Gmail bodies. 5) Test with Execute Workflow before activating."
+}</pre>
+
+        </div>
+
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px">
+            <div class="card-title" style="margin-bottom:0">Workflow 2 — Payment Webhook</div>
+            <button class="copy-btn" onclick="copyCode('wf2json')">📋 Copy JSON</button>
+          </div>
+          <div class="code-label">Separate workflow — import independently into n8n</div>
+          <pre id="wf2json">{
+  "name": "Invoice Paid — Webhook Handler",
+  "nodes": [
+    {
+      "id": "node_webhook",
+      "name": "Receive Payment Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [240, 300],
+      "webhookId": "invoice-paid",
+      "parameters": {
+        "path": "invoice-paid",
+        "httpMethod": "POST",
+        "responseMode": "responseNode",
+        "options": { "rawBody": true }
+      }
+    },
+    {
+      "id": "node_validate",
+      "name": "Validate Invoice ID",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [460, 300],
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": false },
+          "conditions": [{
+            "leftValue": "={{ $json.body.invoice_id }}",
+            "rightValue": "",
+            "operator": { "type": "string", "operation": "notEmpty" }
+          }]
+        }
+      }
+    },
+    {
+      "id": "node_mark_paid",
+      "name": "Mark Invoice as Paid",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [680, 200],
+      "credentials": { "googleSheetsOAuth2Api": { "id": "YOUR_CRED_ID", "name": "Google Sheets OAuth2" } },
+      "parameters": {
+        "operation": "update",
+        "documentId": { "__rl": true, "value": "YOUR_SHEET_ID", "mode": "id" },
+        "sheetName":  { "__rl": true, "value": "Sheet1", "mode": "name" },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Invoice_ID": "={{ $json.body.invoice_id }}",
+            "Status": "Paid",
+            "Reminder_Level": "0",
+            "Last_Reminder_Date": "={{ new Date().toISOString().split('T')[0] }}"
+          },
+          "matchingColumns": ["Invoice_ID"]
+        }
+      }
+    },
+    {
+      "id": "node_respond_ok",
+      "name": "Respond 200 OK",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [900, 200],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: 'success', message: 'Invoice ' + $('Receive Payment Webhook').item.json.body.invoice_id + ' marked as Paid', updated_at: new Date().toISOString() }) }}",
+        "options": { "responseCode": 200 }
+      }
+    },
+    {
+      "id": "node_respond_err",
+      "name": "Respond 400 Error",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [680, 400],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={ \"status\": \"error\", \"message\": \"Missing or invalid invoice_id\" }",
+        "options": { "responseCode": 400 }
+      }
+    }
+  ],
+  "connections": {
+    "Receive Payment Webhook": { "main": [[{ "node": "Validate Invoice ID", "type": "main", "index": 0 }]] },
+    "Validate Invoice ID": {
+      "main": [
+        [{ "node": "Mark Invoice as Paid", "type": "main", "index": 0 }],
+        [{ "node": "Respond 400 Error",    "type": "main", "index": 0 }]
+      ]
+    },
+    "Mark Invoice as Paid": { "main": [[{ "node": "Respond 200 OK", "type": "main", "index": 0 }]] }
+  },
+  "active": true,
+  "settings": { "executionOrder": "v1" }
+}</pre>
+        </div>
+
+        <div class="card">
+          <div class="card-title">📊 Required Google Sheet Structure</div>
+          <div class="code-label">Create this exact header row in Row 1 of Sheet1</div>
+          <pre id="sheetstructure">Invoice_ID | Client_Name | Client_Email | Amount | Due_Date | Status | Reminder_Level | Last_Reminder_Date
+
+Example rows:
+INV-001 | Acme Corp     | <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="fc9f9a93bc9d9f9199d29f9391">[email&#160;protected]</a>    | 2500  | 2025-01-10 | Unpaid | 0 |
+INV-002 | BlueSky Ltd   | <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="2050415960424c5545534b590e494f">[email&#160;protected]</a>  | 1800  | 2025-01-05 | Unpaid | 1 | 2025-01-17
+INV-003 | TechFlow Inc  | <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="7011003004151318161c1f075e131f1d">[email&#160;protected]</a> | 4200  | 2024-12-28 | Paid   | 0 | 2025-01-30
+
+Status values: Unpaid | Reminder Sent | Paid | Disputed
+Due_Date format: YYYY-MM-DD (ISO 8601 required for JS Date parsing)</pre>
+          <button class="copy-btn" onclick="copyCode('sheetstructure')" style="margin-top:10px">📋 Copy Structure</button>
+        </div>
+
+      </div><!-- /sub-json -->
+
+      <!-- CREDENTIALS SUB-SECTION -->
+      <div class="sub-section" id="sub-creds">
+
+        <div class="card" style="border-color:rgba(16,185,129,0.3)">
+          <div class="card-title">🔐 Google Sheets OAuth2 Setup</div>
+          <div class="cred-steps">
+            <div class="cred-step">
+              <div class="cred-num">1</div>
+              <div>
+                <div class="cred-title">Go to Google Cloud Console</div>
+                <div class="cred-body">Visit <code>console.cloud.google.com</code> → Create a new project (e.g. "n8n-invoices") → Click <strong>Select Project</strong></div>
+              </div>
+            </div>
+            <div class="cred-step">
+              <div class="cred-num">2</div>
+              <div>
+                <div class="cred-title">Enable APIs</div>
+                <div class="cred-body">Go to <strong>APIs &amp; Services → Library</strong>. Search and enable both: <code>Google Sheets API</code> and <code>Gmail API</code>. Click Enable on each.</div>
+              </div>
+            </div>
+            <div class="cred-step">
+              <div class="cred-num">3</div>
+              <div>
+                <div class="cred-title">Create OAuth2 Credentials</div>
+                <div class="cred-body">Go to <strong>APIs &amp; Services → Credentials → Create Credentials → OAuth client ID</strong>. Choose <strong>Web Application</strong>. Set Authorized redirect URI to: <code>https://YOUR-N8N-DOMAIN/rest/oauth2-credential/callback</code></div>
+              </div>
+            </div>
+            <div class="cred-step">
+              <div class="cred-num">4</div>
+              <div>
+                <div class="cred-title">Copy Client ID &amp; Secret into n8n</div>
+                <div class="cred-body">In n8n → <strong>Credentials → New → Google Sheets OAuth2 API</strong>. Paste your Client ID and Client Secret. Click <strong>Sign in with Google</strong> and authorize. Repeat for Gmail OAuth2.</div>
+              </div>
+            </div>
+            <div class="cred-step">
+              <div class="cred-num">5</div>
+              <div>
+                <div class="cred-title">Share Google Sheet with n8n</div>
+                <div class="cred-body">Open your Google Sheet → Share → Add the Google account you authorized in step 4 as <strong>Editor</strong>. Copy the Sheet ID from the URL: <code>docs.google.com/spreadsheets/d/<strong>SHEET_ID</strong>/edit</code></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="border-color:rgba(6,182,212,0.3)">
+          <div class="card-title">🔗 Webhook Credential &amp; URL</div>
+          <div class="cred-steps">
+            <div class="cred-step">
+              <div class="cred-num">1</div>
+              <div>
+                <div class="cred-title">n8n Auto-Generates the Webhook URL</div>
+                <div class="cred-body">After importing Workflow 2, click the Webhook node. Copy the <strong>Production URL</strong> shown (only visible after activating the workflow):<br><code>https://YOUR-N8N-DOMAIN/webhook/invoice-paid</code></div>
+              </div>
+            </div>
+            <div class="cred-step">
+              <div class="cred-num">2</div>
+              <div>
+                <div class="cred-title">Configure Stripe Webhook (optional)</div>
+                <div class="cred-body">In Stripe Dashboard → <strong>Developers → Webhooks → Add endpoint</strong>. Paste your n8n webhook URL. Select event: <code>payment_intent.succeeded</code>. Stripe will POST with payment data automatically.</div>
+              </div>
+            </div>
+            <div class="cred-step">
+              <div class="cred-num">3</div>
+              <div>
+                <div class="cred-title">Test the Webhook Manually</div>
+                <div class="cred-body">Use curl or Postman to test before going live:<br><code>curl -X POST https://YOUR-N8N/webhook/invoice-paid \<br>  -H "Content-Type: application/json" \<br>  -d '{"invoice_id":"INV-001","amount_paid":2500}'</code></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">⚙️ n8n Environment Variables Needed</div>
+          <pre id="envvars"># .env file for n8n (self-hosted)
+N8N_HOST=0.0.0.0
+N8N_PORT=5678
+N8N_PROTOCOL=https
+N8N_EDITOR_BASE_URL=https://YOUR-DOMAIN.com
+WEBHOOK_URL=https://YOUR-DOMAIN.com/
+N8N_ENCRYPTION_KEY=your-random-32-char-string-here
+
+# Optional: Basic auth to protect n8n UI
+N8N_BASIC_AUTH_ACTIVE=true
+N8N_BASIC_AUTH_USER=admin
+N8N_BASIC_AUTH_PASSWORD=your-secure-password
+
+# Optional: Email for error alerts
+N8N_EMAIL_MODE=smtp
+N8N_SMTP_HOST=smtp.gmail.com
+N8N_SMTP_PORT=465
+<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="3f710771606c726b6f606a6c7a6d0266706a6d607a727e76737f58525e5653115c5052">[email&#160;protected]</a>
+N8N_SMTP_PASS=YOUR_APP_PASSWORD</pre>
+          <button class="copy-btn" onclick="copyCode('envvars')" style="margin-top:10px">📋 Copy .env</button>
+        </div>
+
+      </div><!-- /sub-creds -->
+
+      <!-- ENVIRONMENT SUB-SECTION -->
+      <div class="sub-section" id="sub-env">
+
+        <div class="card" style="border-color:rgba(6,182,212,0.4)">
+          <div class="card-title">🐳 Option 1: Docker (Recommended)</div>
+          <p style="font-size:var(--fs-sm);color:var(--text);margin-bottom:14px;line-height:1.75">Best for production. Runs n8n with persistent data and auto-restart. Replace the volume path and encryption key.</p>
+          <div class="code-label">One-liner Docker run command</div>
+          <pre id="docker1">docker run -d \
+  --name n8n \
+  --restart unless-stopped \
+  -p 5678:5678 \
+  -e N8N_HOST="YOUR-DOMAIN.com" \
+  -e N8N_PORT="5678" \
+  -e N8N_PROTOCOL="https" \
+  -e WEBHOOK_URL="https://YOUR-DOMAIN.com/" \
+  -e N8N_ENCRYPTION_KEY="your-32-char-random-key-here" \
+  -e N8N_BASIC_AUTH_ACTIVE="true" \
+  -e N8N_BASIC_AUTH_USER="admin" \
+  -e N8N_BASIC_AUTH_PASSWORD="securepassword" \
+  -v ~/.n8n:/home/node/.n8n \
+  n8nio/n8n</pre>
+          <button class="copy-btn" onclick="copyCode('docker1')" style="margin-top:10px">📋 Copy Docker Command</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">📦 Option 1b: Docker Compose</div>
+          <div class="code-label">docker-compose.yml</div>
+          <pre id="dockercompose">version: '3.8'
+services:
+  n8n:
+    image: n8nio/n8n
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_HOST=YOUR-DOMAIN.com
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=https
+      - WEBHOOK_URL=https://YOUR-DOMAIN.com/
+      - N8N_ENCRYPTION_KEY=your-32-char-key
+      - N8N_BASIC_AUTH_ACTIVE=true
+      - N8N_BASIC_AUTH_USER=admin
+      - N8N_BASIC_AUTH_PASSWORD=securepassword
+    volumes:
+      - n8n_data:/home/node/.n8n
+    networks:
+      - n8n-network
+
+volumes:
+  n8n_data:
+
+networks:
+  n8n-network:</pre>
+          <button class="copy-btn" onclick="copyCode('dockercompose')" style="margin-top:10px">📋 Copy Compose</button>
+        </div>
+
+        <div class="card" style="border-color:rgba(245,158,11,0.3)">
+          <div class="card-title">🚂 Option 2: Railway (Zero DevOps)</div>
+          <div class="cred-steps">
+            <div class="cred-step"><div class="cred-num">1</div><div><div class="cred-title">Go to railway.app</div><div class="cred-body">Sign up free → New Project → Deploy from Template → Search <strong>"n8n"</strong> → Click Deploy</div></div></div>
+            <div class="cred-step"><div class="cred-num">2</div><div><div class="cred-title">Set Environment Variables</div><div class="cred-body">In Railway → your n8n service → Variables tab. Add all variables from the .env block above. Railway auto-assigns a domain.</div></div></div>
+            <div class="cred-step"><div class="cred-num">3</div><div><div class="cred-title">Copy your Railway domain</div><div class="cred-body">Your n8n will be at <code>https://n8n-production-XXXX.up.railway.app</code>. Use this as <code>N8N_HOST</code> and <code>WEBHOOK_URL</code>.</div></div></div>
+          </div>
+        </div>
+
+        <div class="card" style="border-color:rgba(16,185,129,0.3)">
+          <div class="card-title">💻 Option 3: Local Testing (npm)</div>
+          <div class="code-label">Run n8n locally in 30 seconds — no server needed</div>
+          <pre id="npxn8n"># Requires Node.js 18+
+npx n8n
+
+# n8n will open at: http://localhost:5678
+# For webhooks locally, use ngrok:
+npx ngrok http 5678
+# Copy the https:// ngrok URL → use as WEBHOOK_URL</pre>
+          <button class="copy-btn" onclick="copyCode('npxn8n')" style="margin-top:10px">📋 Copy Commands</button>
+        </div>
+
+      </div><!-- /sub-env -->
+
+      <!-- ERROR HANDLING SUB-SECTION -->
+      <div class="sub-section" id="sub-errors">
+
+        <div class="card" style="border-color:rgba(244,63,94,0.3)">
+          <div class="card-title">🛡️ Error Handling Strategy</div>
+          <p style="font-size:var(--fs-sm);color:var(--text2);line-height:1.75">Production n8n workflows need 3 layers of error handling: node-level guards, workflow-level error triggers, and a dedicated error-alert workflow. Below is the complete implementation.</p>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px">
+            <div class="card-title" style="margin-bottom:0">Error Handler Workflow JSON</div>
+            <button class="copy-btn" onclick="copyCode('errorjson')">📋 Copy JSON</button>
+          </div>
+          <div class="code-label">Import this as a 3rd workflow — it auto-triggers on any workflow failure</div>
+          <pre id="errorjson">{
+  "name": "n8n Error Alert Handler",
+  "nodes": [
+    {
+      "id": "node_error_trigger",
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [240, 300],
+      "parameters": {}
+    },
+    {
+      "id": "node_error_email",
+      "name": "Email Error Alert",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2,
+      "position": [460, 300],
+      "credentials": { "gmailOAuth2": { "id": "YOUR_GMAIL_CRED_ID", "name": "Gmail OAuth2" } },
+      "parameters": {
+        "operation": "send",
+        "sendTo": "<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="70293f25222f353d31393c30171d11191c5e131f1d">[email&#160;protected]</a>",
+        "subject": "🚨 n8n Workflow Error: {{ $json.workflow.name }}",
+        "message": "={{ 'A workflow error occurred:\n\nWorkflow: ' + $json.workflow.name + '\nNode: ' + $json.execution.lastNodeExecuted + '\nError: ' + ($json.execution.error&&$json.execution.error.message||'Unknown') + '\nTime: ' + new Date().toISOString() + '\n\nExecution ID: ' + $json.execution.id + '\n\nCheck n8n dashboard for full details.' }}",
+        "options": { "appendAttribution": false }
+      }
+    }
+  ],
+  "connections": {
+    "Error Trigger": { "main": [[{ "node": "Email Error Alert", "type": "main", "index": 0 }]] }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "errorWorkflow": ""
+  }
+}</pre>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px">
+            <div class="card-title" style="margin-bottom:0">IF Guard Node — Empty Sheet Check</div>
+            <button class="copy-btn" onclick="copyCode('guardjson')">📋 Copy JSON</button>
+          </div>
+          <div class="code-label">Insert this node between Read Sheet and Calculate Overdue — prevents crashes on empty sheet</div>
+          <pre id="guardjson">{
+  "id": "node_guard_empty",
+  "name": "Guard — Sheet Not Empty",
+  "type": "n8n-nodes-base.if",
+  "typeVersion": 2,
+  "position": [570, 300],
+  "parameters": {
+    "conditions": {
+      "conditions": [{
+        "leftValue": "={{ $input.all().length }}",
+        "rightValue": 0,
+        "operator": { "type": "number", "operation": "gt" }
+      }]
+    }
+  }
+}
+
+/* Connection: 
+   "Read Invoice Sheet" → "Guard — Sheet Not Empty"
+   True branch  → "Calculate Overdue Days"
+   False branch → (no connection = workflow stops cleanly) */</pre>
+        </div>
+
+        <div class="card">
+          <div class="card-title">📋 Error Handling Checklist</div>
+          <div style="display:flex;flex-direction:column;gap:10px;margin-top:4px">
+            <div class="check-item"><span class="check-icon check-done">✓</span><div><strong>Error Trigger workflow</strong> — import the JSON above and activate it</div></div>
+            <div class="check-item"><span class="check-icon check-done">✓</span><div><strong>Set Error Workflow</strong> — in each workflow's Settings tab, set "Error Workflow" to "n8n Error Alert Handler"</div></div>
+            <div class="check-item"><span class="check-icon check-done">✓</span><div><strong>Empty sheet guard</strong> — IF node between Read Sheet and Code node</div></div>
+            <div class="check-item"><span class="check-icon check-done">✓</span><div><strong>Gmail node retry</strong> — in Gmail node settings → "On Error" → set to "Retry on Fail" × 2</div></div>
+            <div class="check-item"><span class="check-icon check-done">✓</span><div><strong>Webhook 400 response</strong> — already in Workflow 2: invalid IDs return proper HTTP 400</div></div>
+            <div class="check-item"><span class="check-icon check-warn">!</span><div><strong>Test before activating</strong> — use n8n's "Execute Workflow" button with test data before setting Active = ON</div></div>
+            <div class="check-item"><span class="check-icon check-warn">!</span><div><strong>Monitor executions</strong> — n8n → Executions tab shows every run history with full logs and error traces</div></div>
+          </div>
+        </div>
+
+      </div><!-- /sub-errors -->
+
+      <!-- GOTCHAS / TROUBLESHOOTING SUB-SECTION -->
+      <div class="sub-section" id="sub-fixes">
+
+        <div class="card" style="border-color:rgba(244,63,94,0.35);background:linear-gradient(135deg,rgba(244,63,94,0.07),rgba(245,158,11,0.05))">
+          <div class="card-title">🔧 10 Gotchas That Will Break Your Flow</div>
+          <p style="font-size:var(--fs-sm);color:var(--text);line-height:1.75">Every item below is a real failure point discovered by n8n users. Work through each one <strong>before</strong> activating your workflow in production.</p>
+        </div>
+
+        <!-- GAP 1: OAuth Consent Screen -->
+        <div class="card">
+          <div class="gotcha-header">
+            <span class="gotcha-num">1</span>
+            <div>
+              <div class="gotcha-title">OAuth Consent Screen — The Step Google Doesn't Tell You</div>
+              <div class="gotcha-severity sev-critical">🔴 Critical — blocks OAuth entirely if skipped</div>
+            </div>
+          </div>
+          <p class="gotcha-body">Before your OAuth credentials work, Google requires you to configure the Consent Screen. Without it, clicking "Sign in with Google" in n8n returns an error 400: redirect_uri_mismatch or "app not verified".</p>
+          <div class="cred-steps" style="margin-top:14px">
+            <div class="cred-step"><div class="cred-num">1</div><div><div class="cred-title">Open Consent Screen</div><div class="cred-body">Google Cloud Console → <strong>APIs &amp; Services → OAuth consent screen</strong>. Select <strong>External</strong> (unless you have Google Workspace). Click Create.</div></div></div>
+            <div class="cred-step"><div class="cred-num">2</div><div><div class="cred-title">Fill App Info</div><div class="cred-body">App name: <code>n8n Invoice Bot</code>. User support email: your Gmail. Developer contact: your Gmail. Click Save and Continue.</div></div></div>
+            <div class="cred-step"><div class="cred-num">3</div><div><div class="cred-title">Add Required Scopes</div><div class="cred-body">Click <strong>Add or Remove Scopes</strong>. Manually add these exact scopes:<br><code>https://www.googleapis.com/auth/spreadsheets</code><br><code>https://www.googleapis.com/auth/gmail.send</code><br><code>https://www.googleapis.com/auth/drive.readonly</code></div></div></div>
+            <div class="cred-step"><div class="cred-num">4</div><div><div class="cred-title">Add Test Users</div><div class="cred-body">Under <strong>Test Users</strong> → Add your Gmail address. While the app is in "Testing" mode, only listed test users can authorize it. Click Save and Continue → Back to Dashboard.</div></div></div>
+          </div>
+        </div>
+
+        <!-- GAP 2: Credential re-linking after import -->
+        <div class="card">
+          <div class="gotcha-header">
+            <span class="gotcha-num">2</span>
+            <div>
+              <div class="gotcha-title">JSON Import Does NOT Auto-Attach Credentials</div>
+              <div class="gotcha-severity sev-critical">🔴 Critical — every node shows red warning badge after import</div>
+            </div>
+          </div>
+          <p class="gotcha-body">The <code>YOUR_CRED_ID</code> placeholder in the workflow JSON is never auto-resolved. After importing, every Google Sheets and Gmail node will show a red ⚠️ badge. You must manually re-link credentials on each node.</p>
+          <div class="cred-steps" style="margin-top:14px">
+            <div class="cred-step"><div class="cred-num">1</div><div><div class="cred-title">Create Credentials First</div><div class="cred-body">Before importing the workflow JSON, go to n8n → <strong>Credentials → New</strong>. Create "Google Sheets OAuth2 API" and "Gmail OAuth2 API" credentials and authorize both. n8n will generate their real IDs.</div></div></div>
+            <div class="cred-step"><div class="cred-num">2</div><div><div class="cred-title">Re-link After Import</div><div class="cred-body">After importing the workflow, click each Google Sheets node → in the <strong>Credential</strong> dropdown, select your saved credential by name. Repeat for every Gmail node. The red badge disappears when linked correctly.</div></div></div>
+            <div class="cred-step"><div class="cred-num">3</div><div><div class="cred-title">Verify with Test Execution</div><div class="cred-body">Click the Google Sheets node → <strong>Execute Node</strong>. If it returns rows from your sheet, credentials are working. If you see "403 Forbidden", the sheet isn't shared with the authorized Google account.</div></div></div>
+          </div>
+        </div>
+
+        <!-- GAP 3: Exact OAuth scopes -->
+        <div class="card">
+          <div class="gotcha-header">
+            <span class="gotcha-num">3</span>
+            <div>
+              <div class="gotcha-title">Missing OAuth Scopes = Silent 403 Errors</div>
+              <div class="gotcha-severity sev-high">🟠 High — workflow runs but silently fails to read/write sheet</div>
+            </div>
+          </div>
+          <p class="gotcha-body">If you added the wrong scopes (or let Google auto-select them), the Sheets node will throw <code>403: The caller does not have permission</code> even with valid credentials. These are the exact scopes required:</p>
+          <pre id="scopes">// Required Google OAuth2 Scopes — add all 3 in Consent Screen:
+
+https://www.googleapis.com/auth/spreadsheets
+  → Read AND write access to all Google Sheets
+
+https://www.googleapis.com/auth/gmail.send
+  → Send emails via Gmail (send-only, no inbox access)
+
+https://www.googleapis.com/auth/drive.readonly
+  → Required by Sheets API to locate files by ID
+
+// After adding scopes, you MUST re-authorize the credential
+// in n8n (delete old credential → create new one → sign in again)</pre>
+          <button class="copy-btn" onclick="copyCode('scopes')" style="margin-top:10px">📋 Copy Scopes</button>
+        </div>
+
+        <!-- GAP 4: Gmail App Password -->
+        <div class="card">
+          <div class="gotcha-header">
+            <span class="gotcha-num">4</span>
+            <div>
+              <div class="gotcha-title">Gmail SMTP Needs an App Password, Not Your Real Password</div>
+              <div class="gotcha-severity sev-high">🟠 High — SMTP auth fails with regular Gmail password</div>
+            </div>
+          </div>
+          <p class="gotcha-body">The <code>N8N_SMTP_PASS</code> environment variable in the .env block requires a <strong>Gmail App Password</strong> — a 16-character code Google generates specifically for apps. Using your real Gmail password will return <code>535: Authentication failed</code>.</p>
+          <div class="cred-steps" style="margin-top:14px">
+            <div class="cred-step"><div class="cred-num">1</div><div><div class="cred-title">Enable 2-Factor Auth</div><div class="cred-body">App Passwords require 2FA enabled on your Google account. Go to <code>myaccount.google.com/security</code> → 2-Step Verification → Enable.</div></div></div>
+            <div class="cred-step"><div class="cred-num">2</div><div><div class="cred-title">Generate App Password</div><div class="cred-body"><code>myaccount.google.com/apppasswords</code> → Select app: <strong>Mail</strong> → Select device: <strong>Other (custom name)</strong> → Type "n8n" → Generate. Copy the 16-character code shown.</div></div></div>
+            <div class="cred-step"><div class="cred-num">3</div><div><div class="cred-title">Use in .env</div><div class="cred-body">Paste the 16-char code (without spaces) as <code>N8N_SMTP_PASS=abcdabcdabcdabcd</code>. This is only needed if using SMTP mode. If using Gmail OAuth2 node directly (recommended), this is not required.</div></div></div>
+          </div>
+        </div>
+
+        <!-- GAP 5: Switch node version -->
+        <div class="card">
+          <div class="gotcha-header">
+            <span class="gotcha-num">5</span>
+            <div>
+              <div class="gotcha-title">Switch Node typeVersion Mismatch</div>
+              <div class="gotcha-severity sev-high">🟠 High — workflow imports but routes nothing on older n8n</div>
+            </div>
+          </div>
+          <p class="gotcha-body">The workflow JSON uses Switch node <code>typeVersion: 3</code> with <code>"mode": "rules"</code>. Older n8n installs (pre-1.10) use <code>typeVersion: 1</code> with different parameter names. If your Switch node shows empty outputs after execution, use the v1 fallback below.</p>
+          <div class="code-label">Switch Node — v1 Compatible (older n8n)</div>
+          <pre id="switchv1">{
+  "id": "node_switch",
+  "name": "Route by Tier",
+  "type": "n8n-nodes-base.switch",
+  "typeVersion": 1,
+  "position": [900, 300],
+  "parameters": {
+    "dataType": "number",
+    "value1": "={{ $json.tier }}",
+    "rules": {
+      "rules": [
+        { "value2": 1, "output": 0 },
+        { "value2": 2, "output": 1 },
+        { "value2": 3, "output": 2 }
+      ]
+    },
+    "fallbackOutput": "none"
+  }
+}</pre>
+          <button class="copy-btn" onclick="copyCode('switchv1')" style="margin-top:10px">📋 Copy v1 Switch Node</button>
+          <p style="margin-top:12px;font-size:var(--fs-xs);color:var(--text2)">Check your n8n version: Settings → About n8n. If version &lt; 1.10, use the v1 JSON above instead of the Switch node in Workflow 1.</p>
+        </div>
+
+        <!-- GAP 6: Cron deprecated → ScheduleTrigger -->
+        <div class="card">
+          <div class="gotcha-header">
+            <span class="gotcha-num">6</span>
+            <div>
+              <div class="gotcha-title">Cron Node Is Deprecated in n8n v1.0+</div>
+              <div class="gotcha-severity sev-critical">🔴 Critical — "Unknown node type" error on import in modern n8n</div>
+            </div>
+          </div>
+          <p class="gotcha-body"><code>n8n-nodes-base.cron</code> was removed in n8n v1.0. The replacement is <code>n8n-nodes-base.scheduleTrigger</code>. If you're on n8n v1.0+, replace the Cron node in the workflow JSON with the corrected version below before importing.</p>
+          <div class="code-label">Corrected Schedule Trigger Node — n8n v1.0+</div>
+          <pre id="scheduletrigger">{
+  "id": "node_schedule",
+  "name": "Daily 9AM Trigger",
+  "type": "n8n-nodes-base.scheduleTrigger",
+  "typeVersion": 1,
+  "position": [240, 300],
+  "parameters": {
+    "rule": {
+      "interval": [{
+        "field": "hours",
+        "hoursInterval": 24,
+        "triggerAtHour": 9,
+        "triggerAtMinute": 0
+      }]
+    }
+  }
+}
+
+// Also update the connections block — change:
+// "Daily 9AM Trigger" (stays same name, different type)
+// Connection stays: "Daily 9AM Trigger" → "Read Invoice Sheet"</pre>
+          <button class="copy-btn" onclick="copyCode('scheduletrigger')" style="margin-top:10px">📋 Copy Schedule Trigger</button>
+        </div>
+
+        <!-- GAP 7: Sheet ID + documentId format -->
+        <div class="card">
+          <div class="gotcha-header">
+            <span class="gotcha-num">7</span>
+            <div>
+              <div class="gotcha-title">Google Sheets documentId Format Changed in v4</div>
+              <div class="gotcha-severity sev-high">🟠 High — node opens but can't find the sheet</div>
+            </div>
+          </div>
+          <p class="gotcha-body">The workflow JSON uses the older <code>"mode": "id"</code> format for <code>documentId</code>. In newer n8n versions (Sheets node typeVersion 4+), the parameter uses a <strong>Resource Locator</strong> (<code>__rl</code>) object. If the node can't find your sheet after import, use this format:</p>
+          <pre id="sheetid">// How to find your Sheet ID:
+// URL: docs.google.com/spreadsheets/d/SHEET_ID_IS_HERE/edit
+// Copy everything between /d/ and /edit
+
+// Updated documentId format for n8n Sheets node v4+:
+"documentId": {
+  "__rl": true,
+  "value": "YOUR_ACTUAL_SHEET_ID_HERE",
+  "mode": "id"
+},
+"sheetName": {
+  "__rl": true,
+  "value": "Sheet1",
+  "mode": "name"
+}
+
+// If the above still fails, open the node UI manually,
+// paste the Sheet ID in the Document field, and save.
+// n8n will store it in the correct format automatically.</pre>
+          <button class="copy-btn" onclick="copyCode('sheetid')" style="margin-top:10px">📋 Copy Resource Locator Format</button>
+        </div>
+
+        <!-- GAP 8: Webhook Test vs Production URL -->
+        <div class="card">
+          <div class="gotcha-header">
+            <span class="gotcha-num">8</span>
+            <div>
+              <div class="gotcha-title">Webhook: Test URL vs Production URL — Use the Wrong One and Nothing Works</div>
+              <div class="gotcha-severity sev-high">🟠 High — silent failure, no error shown</div>
+            </div>
+          </div>
+          <p class="gotcha-body">n8n gives every Webhook node two different URLs. Using them at the wrong time causes complete silence — no response, no error.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px">
+            <div style="background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.3);border-radius:var(--radius-sm);padding:14px">
+              <div style="font-size:var(--fs-xs);font-weight:800;color:var(--amber);margin-bottom:8px;text-transform:uppercase">🧪 Test URL</div>
+              <div style="font-size:var(--fs-xs);color:var(--text);line-height:1.65"><strong>Use when:</strong> Workflow is NOT active. You're manually testing by clicking "Execute Workflow".<br><br>Format: <code style="background:#060d1a;padding:2px 5px;border-radius:3px;color:#67e8f9">/webhook-test/invoice-paid</code><br><br>⚠️ Only listens for one request, then stops.</div>
+            </div>
+            <div style="background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);border-radius:var(--radius-sm);padding:14px">
+              <div style="font-size:var(--fs-xs);font-weight:800;color:var(--emerald);margin-bottom:8px;text-transform:uppercase">🚀 Production URL</div>
+              <div style="font-size:var(--fs-xs);color:var(--text);line-height:1.65"><strong>Use when:</strong> Workflow IS active (toggle ON). For Stripe, PayPal, real payments.<br><br>Format: <code style="background:#060d1a;padding:2px 5px;border-radius:3px;color:#67e8f9">/webhook/invoice-paid</code><br><br>✅ Always listening while workflow is active.</div>
+            </div>
+          </div>
+          <div class="check-item" style="margin-top:12px">
+            <span class="check-icon check-warn">!</span>
+            <div>Give Stripe/PayPal the <strong>Production URL</strong> only. Never the test URL — it stops listening after one request and you'll miss real payments.</div>
+          </div>
+        </div>
+
+        <!-- GAP 9: Date format -->
+        <div class="card">
+          <div class="gotcha-header">
+            <span class="gotcha-num">9</span>
+            <div>
+              <div class="gotcha-title">Date Format Mismatch Crashes the Code Node</div>
+              <div class="gotcha-severity sev-critical">🔴 Critical — entire workflow stops if one date is wrong format</div>
+            </div>
+          </div>
+          <p class="gotcha-body"><code>new Date(inv.Due_Date)</code> returns <code>Invalid Date</code> if Google Sheets stores dates as <code>DD/MM/YYYY</code>, <code>MM-DD-YYYY</code>, or as a <strong>Google Sheets serial number</strong> (e.g. <code>45678</code> = days since Dec 30, 1899). This causes <code>NaN</code> for <code>daysOverdue</code> and crashes the filter. Use this bulletproof date parser instead:</p>
+          <pre id="dateparser">// Replace the date parsing line in your Code node with this:
+
+function parseDate(val) {
+  if (!val) return null;
+
+  // Google Sheets serial number (e.g. 45678)
+  if (typeof val === 'number' || /^\d{5}$/.test(String(val))) {
+    const serial = parseInt(val);
+    const utc = new Date(Date.UTC(1899, 11, 30));
+    utc.setUTCDate(utc.getUTCDate() + serial);
+    return utc;
+  }
+
+  // DD/MM/YYYY → convert to YYYY-MM-DD
+  if (/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(val)) {
+    const [d, m, y] = val.split('/');
+    return new Date(`${y}-${m.padStart(2,'0')}-${d.padStart(2,'0')}`);
+  }
+
+  // ISO: YYYY-MM-DD (preferred — use this format in your sheet)
+  return new Date(val);
+}
+
+// Usage:
+const due = parseDate(inv.Due_Date);
+if (!due || isNaN(due.getTime())) continue; // skip invalid dates
+const days = Math.floor((today - due) / 86400000);</pre>
+          <button class="copy-btn" onclick="copyCode('dateparser')" style="margin-top:10px">📋 Copy Date Parser</button>
+          <div class="check-item" style="margin-top:12px">
+            <span class="check-icon check-done">✓</span>
+            <div><strong>Best practice:</strong> Format your Google Sheet Due_Date column as <strong>Plain Text</strong> (not Date type) and always enter dates as <code>YYYY-MM-DD</code>. This avoids all serial number issues.</div>
+          </div>
+        </div>
+
+        <!-- GAP 10: Execution Order -->
+        <div class="card">
+          <div class="gotcha-header">
+            <span class="gotcha-num">10</span>
+            <div>
+              <div class="gotcha-title">Execution Order Mismatch Breaks $json References</div>
+              <div class="gotcha-severity sev-medium">🟡 Medium — workflow runs but data references return undefined</div>
+            </div>
+          </div>
+          <p class="gotcha-body">The workflow JSON sets <code>"executionOrder": "v1"</code>. If your n8n global setting is set to <code>v0</code> (legacy), node output referencing with <code>$json</code> behaves differently — some expressions return <code>undefined</code> instead of the expected value.</p>
+          <div class="cred-steps" style="margin-top:14px">
+            <div class="cred-step"><div class="cred-num">1</div><div><div class="cred-title">Check Global Setting</div><div class="cred-body">In n8n: <strong>Settings (gear icon) → n8n settings → Workflow settings → Default execution order</strong>. Make sure it's set to <strong>v1 (current)</strong>.</div></div></div>
+            <div class="cred-step"><div class="cred-num">2</div><div><div class="cred-title">Check Per-Workflow Setting</div><div class="cred-body">Open the workflow → click <strong>⋮ menu → Settings</strong>. Under "Execution order" confirm it shows <strong>v1</strong>. This overrides the global default for that workflow.</div></div></div>
+            <div class="cred-step"><div class="cred-num">3</div><div><div class="cred-title">If You Must Use v0</div><div class="cred-body">Replace <code>$json.fieldName</code> references in the Code node with <code>$node["Read Invoice Sheet"].json.fieldName</code> — this syntax works in both v0 and v1.</div></div></div>
+          </div>
+        </div>
+
+        <!-- Final checklist -->
+        <div class="card" style="border-color:rgba(16,185,129,0.35);background:linear-gradient(135deg,rgba(16,185,129,0.07),rgba(6,182,212,0.04))">
+
+        <!-- GAP 11: Sheets output data structure -->
+        <div class="card">
+          <div class="gotcha-header">
+            <span class="gotcha-num">11</span>
+            <div>
+              <div class="gotcha-title">Google Sheets Node Output Shape — $json.Field vs $json.values[0]</div>
+              <div class="gotcha-severity sev-high">🟠 High — Code node crashes with "Cannot read properties of undefined"</div>
+            </div>
+          </div>
+          <p class="gotcha-body">The Sheets node output structure depends on how it is configured. If you access <code>$json.Due_Date</code> but the node returns an array format, it will be <code>undefined</code> and crash the Code node.</p>
+          <pre id="sheetsoutput">// CORRECT config (used in v2 JSON above):
+// operation: "read", options: { headerRow: 1, firstDataRow: 2 }
+// Output: item.json = { Invoice_ID: "INV-001", Client_Name: "Acme", ... }
+// Access: inv.Invoice_ID, inv.Client_Email  ✅
+
+// WRONG config (raw data mode):
+// Output: item.json = { values: [["INV-001","Acme",...]] }
+// Access: inv.Invoice_ID → undefined ❌
+// Access: inv.values[0][0] → "INV-001" (but fragile)
+
+// VERIFY in n8n:
+// Click "Read Invoice Sheet" → Execute Node → inspect Output panel
+// If you see named keys like Invoice_ID: "..." → correct mode ✅
+// If you see values: [[...]] → enable headerRow option ✅</pre>
+          <button class="copy-btn" onclick="copyCode('sheetsoutput')" style="margin-top:10px">📋 Copy Debug Guide</button>
+        </div>
+
+        <!-- GAP 12: OAuth token expires every 7 days -->
+        <div class="card">
+          <div class="gotcha-header">
+            <span class="gotcha-num">12</span>
+            <div>
+              <div class="gotcha-title">Google OAuth Tokens Expire Every 7 Days in Test Mode</div>
+              <div class="gotcha-severity sev-critical">🔴 Critical — workflow silently stops sending emails after 1 week</div>
+            </div>
+          </div>
+          <p class="gotcha-body">When your Google OAuth app is in "Testing" mode (not verified), refresh tokens expire after 7 days. After that, every Gmail and Sheets node returns <code>401: invalid_grant</code> and the workflow fails silently. You have two fixes:</p>
+          <div class="cred-steps" style="margin-top:14px">
+            <div class="cred-step"><div class="cred-num">A</div><div><div class="cred-title">Option A: Re-authorize Weekly (free, for personal use)</div><div class="cred-body">In n8n → Credentials → your Google credential → click <strong>Sign in with Google</strong> again to refresh the token. Set a weekly calendar reminder to do this until you verify your app.</div></div></div>
+            <div class="cred-step"><div class="cred-num">B</div><div><div class="cred-title">Option B: Google Workspace Account (best fix)</div><div class="cred-body">If you have a Google Workspace (paid) account, OAuth tokens from Workspace apps do <strong>not</strong> expire after 7 days. Use your Workspace Google account to authorize n8n and this problem disappears entirely.</div></div></div>
+            <div class="cred-step"><div class="cred-num">C</div><div><div class="cred-title">Option C: Publish the OAuth App (free, takes ~1 week)</div><div class="cred-body">Google Cloud Console → OAuth Consent Screen → <strong>Publish App</strong>. Submit for verification. Once verified, tokens don't expire. Required fields: homepage URL (can be any live URL), privacy policy URL.</div></div></div>
+          </div>
+        </div>
+
+        <!-- GAP 13: Expression syntax confirmed fixed in JSON -->
+        <div class="card">
+          <div class="gotcha-header">
+            <span class="gotcha-num">13</span>
+            <div>
+              <div class="gotcha-title">n8n Expression Syntax: ={{ }} Not {{ }} — Already Fixed in v2 JSON</div>
+              <div class="gotcha-severity sev-critical">🔴 Critical — emails send with literal {{ $json.Client_Name }} text if wrong syntax</div>
+            </div>
+          </div>
+          <p class="gotcha-body">The v2 corrected JSON above uses the correct n8n expression syntax throughout. If you write your own Gmail node bodies manually, remember this rule:</p>
+          <pre id="exprsyntax">// WRONG — Mustache/Handlebars syntax (does NOT work in n8n):
+"subject": "Invoice #{{ $json.Invoice_ID }} is overdue"
+// Result: email says literally "Invoice #{{ $json.Invoice_ID }} is overdue"
+
+// CORRECT — n8n expression syntax (= prefix required):
+"subject": "={{ 'Invoice #' + $json.Invoice_ID + ' is overdue' }}"
+// Result: email says "Invoice #INV-001 is overdue"
+
+// ALSO CORRECT for simple field references:
+"sendTo": "={{ $json.Client_Email }}"
+
+// KEY RULE:
+// Any field that contains dynamic data MUST start with ={{ 
+// Static strings (no variables) do NOT need the = prefix</pre>
+          <button class="copy-btn" onclick="copyCode('exprsyntax')" style="margin-top:10px">📋 Copy Syntax Guide</button>
+        </div>
+
+        <!-- GAP 14: Column name exact match -->
+        <div class="card">
+          <div class="gotcha-header">
+            <span class="gotcha-num">14</span>
+            <div>
+              <div class="gotcha-title">Sheets Update Fails Silently If Column Names Don't Match Exactly</div>
+              <div class="gotcha-severity sev-high">🟠 High — workflow completes with no error but no rows are updated</div>
+            </div>
+          </div>
+          <p class="gotcha-body">The update node matches rows using <code>matchingColumns: ["Invoice_ID"]</code>. If your sheet header has a trailing space, different casing, or a special character, zero rows are matched and the sheet never updates — with no error thrown.</p>
+          <pre id="colmatch">// HOW TO VERIFY column names match exactly:
+// 1. In n8n: Execute the "Read Invoice Sheet" node
+// 2. Look at Output → item 0 → JSON keys
+// 3. The JSON keys ARE your column names as n8n sees them
+// 4. They must match the "matchingColumns" and "value" keys exactly
+
+// Example of a mismatch that breaks silently:
+// Sheet header:  "Invoice_ID " (trailing space)
+// JSON key:       Invoice_ID  (no space)
+// matchingColumns: ["Invoice_ID"]
+// Result: 0 rows matched, no update, no error
+
+// FIX: In Google Sheets, click the header cell → trim the text
+// Or use TRIM() formula to clean headers
+
+// Also check: "Status" vs "status" — n8n IS case-sensitive here</pre>
+          <button class="copy-btn" onclick="copyCode('colmatch')" style="margin-top:10px">📋 Copy Debug Steps</button>
+        </div>
+
+        <!-- GAP 15: $input.item vs $input.all() -->
+        <div class="card">
+          <div class="gotcha-header">
+            <span class="gotcha-num">15</span>
+            <div>
+              <div class="gotcha-title">After Switch Node: $input.all() Returns Array of 1 Item Per Branch</div>
+              <div class="gotcha-severity sev-medium">🟡 Medium — causes confusion when debugging, loop still works</div>
+            </div>
+          </div>
+          <p class="gotcha-body">n8n's Switch node sends items <strong>one at a time</strong> through each branch. So after the Switch, any Code node receives <code>$input.all()</code> as an array of exactly 1 item — not all overdue invoices. The for loop still works correctly, but if you try to access a second item via <code>$input.all()[1]</code> it will be undefined.</p>
+          <pre id="inputscope">// CONTEXT: Before Switch node (in Calculate Overdue node)
+$input.all()  // → all overdue invoices e.g. [{INV-001},{INV-002},{INV-003}]
+$input.first() // → {INV-001}
+
+// CONTEXT: After Switch node (in any Gmail node or Code node on a branch)
+$input.all()  // → [{INV-001}]  (only 1 item — the current invoice)
+$input.first() // → {INV-001}
+$json         // → {INV-001} shorthand for $input.first().json
+
+// The v2 Code node uses $input.all() with a for loop BEFORE the Switch.
+// This is correct. After Switch, just use $json directly in Gmail nodes.</pre>
+          <button class="copy-btn" onclick="copyCode('inputscope')" style="margin-top:10px">📋 Copy Context Guide</button>
+        </div>
+
+        <!-- GAP 16: Deduplication confirmed fixed -->
+        <div class="card">
+          <div class="gotcha-header">
+            <span class="gotcha-num">16</span>
+            <div>
+              <div class="gotcha-title">Deduplication Logic — Already Fixed in v2 JSON Code Node</div>
+              <div class="gotcha-severity sev-critical">🔴 Critical — without this, clients receive a new email every single day</div>
+            </div>
+          </div>
+          <p class="gotcha-body">The v2 corrected JSON includes a <code>COOLDOWN_HOURS = 48</code> deduplication check in the Code node. Here's exactly how it works and how to tune it:</p>
+          <pre id="deduplogic">// From the v2 Code node — deduplication logic explained:
+
+const COOLDOWN_HOURS = 48; // Change this to control reminder frequency
+// 48 = send at most every 2 days (recommended)
+// 168 = send at most once per week
+// 24 = send at most once per day (aggressive — not recommended)
+
+// The check:
+if (inv.Last_Reminder_Date) {
+  const lastSent = new Date(inv.Last_Reminder_Date);
+  if (!isNaN(lastSent.getTime())) {
+    const hoursSince = (today - lastSent) / 3600000;
+    if (hoursSince < COOLDOWN_HOURS) continue; // skip this invoice
+  }
+}
+// After sending, the Update Sheet node writes today's date to
+// Last_Reminder_Date column — this is what the check reads next run.
+
+// IMPORTANT: Last_Reminder_Date column MUST exist in your Google Sheet
+// and MUST be formatted as Plain Text (not Date type)</pre>
+          <button class="copy-btn" onclick="copyCode('deduplogic')" style="margin-top:10px">📋 Copy Dedup Logic</button>
+        </div>
+
+        <!-- GAP 17: Gmail rate limit -->
+        <div class="card">
+          <div class="gotcha-header">
+            <span class="gotcha-num">17</span>
+            <div>
+              <div class="gotcha-title">Gmail API Rate Limit: 500 Emails/Day — Batch Guard Required</div>
+              <div class="gotcha-severity sev-high">🟠 High — workflow fails mid-run if you have 500+ invoices</div>
+            </div>
+          </div>
+          <p class="gotcha-body">Free Gmail accounts are limited to 500 emails per day via the API. If you have many overdue invoices, add this guard at the top of the Code node to cap daily sends and add a small delay between sends using n8n's Wait node.</p>
+          <pre id="ratelimit">// Add to top of Calculate Overdue Code node:
+const MAX_EMAILS_PER_RUN = 50; // safety cap per execution
+
+// Add counter before results.push():
+if (results.length >= MAX_EMAILS_PER_RUN) break;
+
+// Add a Wait node between Gmail and Update Sheet nodes:
+// Type: n8n-nodes-base.wait
+// Parameters: { amount: 1, unit: "seconds" }
+// This adds 1 second between each email — prevents API burst errors
+// and stays well under Gmail's per-second quota (14 sends/second max)
+
+// For very large volumes (1000+ invoices):
+// Switch from Gmail OAuth2 node to SendGrid or Postmark node
+// These have much higher daily limits and better deliverability</pre>
+          <button class="copy-btn" onclick="copyCode('ratelimit')" style="margin-top:10px">📋 Copy Rate Limit Guard</button>
+        </div>
+
+        <!-- GAP 18: Webhook auth / Stripe signature -->
+        <div class="card">
+          <div class="gotcha-header">
+            <span class="gotcha-num">18</span>
+            <div>
+              <div class="gotcha-title">Webhook Has No Auth — Anyone Can Fake a Payment</div>
+              <div class="gotcha-severity sev-critical">🔴 Critical — unauthenticated webhook lets anyone mark any invoice as paid</div>
+            </div>
+          </div>
+          <p class="gotcha-body">The webhook URL is public. Without signature verification, anyone who knows or guesses the URL can POST a fake <code>invoice_id</code> and mark invoices paid. For Stripe, verify the <code>Stripe-Signature</code> header in a Code node before processing.</p>
+          <pre id="webhookauth">// Add a Code node BEFORE the "Mark Invoice as Paid" node:
+// Name: "Verify Stripe Signature"
+
+const crypto = require('crypto');
+
+const payload    = $input.first().json.rawBody;      // raw request body string
+const sigHeader  = $input.first().json.headers['stripe-signature'];
+const secret     = 'whsec_YOUR_STRIPE_WEBHOOK_SECRET'; // from Stripe Dashboard
+
+if (!sigHeader) throw new Error('Missing Stripe-Signature header');
+
+const timestamp  = sigHeader.match(/t=([^,]+)/)?.[1];
+const signatures = sigHeader.match(/v1=([^,]+)/g) || [];
+const signed     = timestamp + '.' + payload;
+const expected   = crypto.createHmac('sha256', secret)
+                         .update(signed).digest('hex');
+
+const valid = signatures.some(s => s === 'v1=' + expected);
+if (!valid) throw new Error('Invalid Stripe signature — request rejected');
+
+// If this node passes, the webhook is genuine
+return $input.all();
+
+// Get your webhook secret: Stripe Dashboard → Developers →
+// Webhooks → your endpoint → Signing secret → Reveal</pre>
+          <button class="copy-btn" onclick="copyCode('webhookauth')" style="margin-top:10px">📋 Copy Stripe Signature Verifier</button>
+        </div>
+
+        <!-- GAP 19: Docker volume persistence -->
+        <div class="card">
+          <div class="gotcha-header">
+            <span class="gotcha-num">19</span>
+            <div>
+              <div class="gotcha-title">Docker Restart Without Volume = Everything Wiped</div>
+              <div class="gotcha-severity sev-critical">🔴 Critical — workflows, credentials, execution history all deleted on container restart</div>
+            </div>
+          </div>
+          <p class="gotcha-body">If the Docker container restarts without a volume mount (or with a corrupted volume path), n8n starts fresh. All your workflows and credentials vanish. The v1 Docker command includes the volume flag — verify it's working and back up regularly.</p>
+          <pre id="dockerpersist"># Verify your volume is mounted and has data:
+docker inspect n8n | grep -A5 Mounts
+# Should show: "Source": "/root/.n8n" or your custom path
+
+# Check n8n data files exist:
+ls ~/.n8n/
+# Should show: database.sqlite, config, .n8n.conf
+
+# Backup the entire n8n data folder:
+tar -czf n8n-backup-$(date +%Y%m%d).tar.gz ~/.n8n/
+# Store this backup somewhere safe (S3, Google Drive, etc.)
+
+# Restore from backup on new server:
+tar -xzf n8n-backup-20250101.tar.gz -C ~/
+docker run ... -v ~/.n8n:/home/node/.n8n n8nio/n8n
+# All workflows and credentials restored ✅
+
+# Automate backup (add to crontab):
+# 0 2 * * * tar -czf ~/backups/n8n-$(date +\%Y\%m\%d).tar.gz ~/.n8n/</pre>
+          <button class="copy-btn" onclick="copyCode('dockerpersist')" style="margin-top:10px">📋 Copy Backup Commands</button>
+        </div>
+
+        <!-- GAP 20: Active toggle vs manual execution -->
+        <div class="card">
+          <div class="gotcha-header">
+            <span class="gotcha-num">20</span>
+            <div>
+              <div class="gotcha-title">Active Toggle vs Execute Workflow — Using the Wrong One Sends Real Emails to Real Clients</div>
+              <div class="gotcha-severity sev-critical">🔴 Critical — most common beginner mistake</div>
+            </div>
+          </div>
+          <p class="gotcha-body">n8n has two completely different execution modes. Confusing them is the #1 mistake beginners make — it causes real emails to go to real clients during testing, or production workflows that silently never run.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px">
+            <div style="background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.3);border-radius:var(--radius-sm);padding:14px">
+              <div style="font-size:var(--fs-xs);font-weight:800;color:var(--indigo-light);margin-bottom:8px;text-transform:uppercase">▶ Execute Workflow Button</div>
+              <div style="font-size:var(--fs-xs);color:var(--text);line-height:1.7">Runs <strong>once manually</strong>. Uses <strong>Test URLs</strong> for webhooks. Active toggle does NOT need to be ON.<br><br>✅ Use for: testing, debugging, verifying output<br>⚠️ Still sends REAL emails if Gmail node is connected — use a test email address in your sheet while building.</div>
+            </div>
+            <div style="background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);border-radius:var(--radius-sm);padding:14px">
+              <div style="font-size:var(--fs-xs);font-weight:800;color:var(--emerald);margin-bottom:8px;text-transform:uppercase">⚡ Active Toggle (ON)</div>
+              <div style="font-size:var(--fs-xs);color:var(--text);line-height:1.7">Runs <strong>on schedule</strong> automatically. Uses <strong>Production URLs</strong>. The cron/schedule trigger fires at the configured time.<br><br>✅ Use for: live production only<br>⚠️ Only turn ON after full testing with real data and confirmed email templates.</div>
+            </div>
+          </div>
+          <div class="check-item" style="margin-top:14px">
+            <span class="check-icon check-warn">!</span>
+            <div><strong>Safe testing practice:</strong> Put your own email address (e.g. <code>yourname+test@gmail.com</code>) in all rows of the Google Sheet while testing. This way if a real email sends, it goes to you — not your client.</div>
+          </div>
+        </div>
+
+
+
+        <!-- GAP 21: First-run order of operations -->
+        <div class="card" style="border-color:rgba(99,102,241,0.4);background:linear-gradient(135deg,rgba(99,102,241,0.07),rgba(6,182,212,0.04))">
+          <div class="gotcha-header">
+            <span class="gotcha-num">21</span>
+            <div>
+              <div class="gotcha-title">No One Told You the Correct Build Order — Here It Is</div>
+              <div class="gotcha-severity sev-critical">🔴 Critical — wrong order wastes hours and breaks credential linking</div>
+            </div>
+          </div>
+          <p class="gotcha-body">There is a specific order that prevents re-doing work. Follow this exactly on your first build:</p>
+          <div class="cred-steps" style="margin-top:14px">
+            <div class="cred-step"><div class="cred-num">1</div><div><div class="cred-title">Set up your server first</div><div class="cred-body">Deploy n8n via Docker or Railway. Confirm you can open the n8n UI in a browser at your domain or localhost:5678. Don't touch workflows yet.</div></div></div>
+            <div class="cred-step"><div class="cred-num">2</div><div><div class="cred-title">Create your Google Sheet</div><div class="cred-body">Create the sheet with the exact column headers. Add 2–3 test rows using your own email address and past due dates (e.g. 14 days ago). Keep the tab open.</div></div></div>
+            <div class="cred-step"><div class="cred-num">3</div><div><div class="cred-title">Set up Google Cloud Console</div><div class="cred-body">Create project → enable Sheets API + Gmail API → configure OAuth Consent Screen (all 3 scopes, your email as test user) → create OAuth2 credentials → copy Client ID and Secret.</div></div></div>
+            <div class="cred-step"><div class="cred-num">4</div><div><div class="cred-title">Create n8n credentials (before importing JSON)</div><div class="cred-body">In n8n → Credentials → New → Google Sheets OAuth2 API → paste Client ID + Secret → Sign in with Google → authorize. Repeat for Gmail OAuth2 API. Verify both credentials show a green checkmark.</div></div></div>
+            <div class="cred-step"><div class="cred-num">5</div><div><div class="cred-title">Import Workflow 1 JSON</div><div class="cred-body">n8n → Workflows → New → ⋮ menu → Import from JSON → paste Workflow 1 JSON. Immediately re-link credentials on each red-badged node. Replace YOUR_SHEET_ID in both Sheets nodes. Replace YOUR_EMAIL in Alert node. Replace YOUR_NAME_HERE in all Gmail bodies.</div></div></div>
+            <div class="cred-step"><div class="cred-num">6</div><div><div class="cred-title">Test Workflow 1 manually</div><div class="cred-body">Click Execute Workflow (NOT the Active toggle). Watch each node execute. Click each node to inspect its output. Confirm the Code node returns overdue invoices with correct <code>daysOverdue</code> and <code>tier</code> values. Confirm emails arrive at your test address.</div></div></div>
+            <div class="cred-step"><div class="cred-num">7</div><div><div class="cred-title">Import Workflow 2 (Webhook) + Workflow 3 (Error Handler)</div><div class="cred-body">Import each independently. Re-link credentials. Test Webhook with curl using the Test URL. Set Error Workflow in each workflow's Settings tab.</div></div></div>
+            <div class="cred-step"><div class="cred-num">8</div><div><div class="cred-title">Replace test data with real client invoices</div><div class="cred-body">Only after all tests pass with your own email. Add real client rows. Double-check email templates look professional. Then toggle Active ON for all three workflows.</div></div></div>
+          </div>
+        </div>
+
+        <!-- GAP 22: Debugging the Code node -->
+        <div class="card">
+          <div class="gotcha-header">
+            <span class="gotcha-num">22</span>
+            <div>
+              <div class="gotcha-title">How to Actually Debug the Code Node</div>
+              <div class="gotcha-severity sev-high">🟠 High — without this, Code node errors are cryptic and hard to fix</div>
+            </div>
+          </div>
+          <p class="gotcha-body">The Code node is the most complex part of the workflow. n8n doesn't show <code>console.log</code> in your browser — it goes to the execution log. Here's how to debug it effectively:</p>
+          <pre id="debugcode">// 1. USE console.log — output appears in n8n Execution Log
+console.log('Total items received:', $input.all().length);
+console.log('First item:', JSON.stringify($input.first().json, null, 2));
+console.log('Due date raw value:', $input.first().json.Due_Date);
+
+// View logs: n8n → Executions → click an execution → Logs tab
+
+// 2. WHAT CORRECT OUTPUT LOOKS LIKE in the Output panel:
+// Click "Calculate Overdue + Deduplicate" node after execution
+// Each item in Output should show:
+// {
+//   Invoice_ID: "INV-001",       ← string, no spaces
+//   Client_Name: "Acme Corp",
+//   Client_Email: "cfo@acme.com",
+//   Amount: "2500",              ← may be string from Sheets
+//   daysOverdue: 14,             ← number
+//   tier: 2                      ← number 1, 2, or 3
+// }
+
+// 3. WHAT BROKEN OUTPUT LOOKS LIKE:
+// Empty array [] → all invoices filtered out
+//   → check: Status column exact spelling, date format, cooldown hours
+// undefined fields → Sheets node returning wrong structure
+//   → check: headerRow setting on Sheets node
+// NaN for daysOverdue → date parse failed
+//   → check: Due_Date format in your sheet
+
+// 4. ISOLATE THE PROBLEM — temporarily simplify the Code node:
+const results = [];
+for (const item of $input.all()) {
+  console.log('RAW:', JSON.stringify(item.json));
+  results.push({ json: item.json }); // pass through everything
+}
+return results;
+// This shows you the raw Sheets output so you can verify field names</pre>
+          <button class="copy-btn" onclick="copyCode('debugcode')" style="margin-top:10px">📋 Copy Debug Techniques</button>
+        </div>
+
+        <!-- GAP 23: $now.format version safety — FIXED IN JSON -->
+        <div class="card">
+          <div class="gotcha-header">
+            <span class="gotcha-num">23</span>
+            <div>
+              <div class="gotcha-title">$now.format() Breaks on Older n8n — Fixed in v2 JSON</div>
+              <div class="gotcha-severity sev-critical">🔴 Critical — silently writes blank dates, breaks deduplication forever</div>
+            </div>
+          </div>
+          <p class="gotcha-body">The v2 JSON uses <code>new Date().toISOString().split('T')[0]</code> instead of <code>$now.format()</code> — this works on all n8n versions from 0.100 to latest. Here's what each version supports so you understand why:</p>
+          <pre id="datecompat">// VERSION COMPATIBILITY for writing today's date:
+
+// ❌ BROKEN on n8n < 0.187:
+"={{ $now.format('yyyy-MM-dd') }}"
+// → TypeError: $now.format is not a function
+
+// ❌ BROKEN on n8n < 0.140:
+"={{ $now.toFormat('yyyy-MM-dd') }}"
+// → $now is undefined
+
+// ✅ WORKS on ALL n8n versions (used in v2 JSON):
+"={{ new Date().toISOString().split('T')[0] }}"
+// → "2025-03-15"  (always correct ISO date)
+
+// ✅ ALSO WORKS on n8n >= 0.187 (Luxon available):
+"={{ DateTime.now().toFormat('yyyy-MM-dd') }}"
+// Note: it's DateTime (capital D), not $now
+
+// Check your version: n8n Settings → About n8n → Version number</pre>
+          <button class="copy-btn" onclick="copyCode('datecompat')" style="margin-top:10px">📋 Copy Compatibility Guide</button>
+        </div>
+
+        <!-- GAP 24: Sheets update requires existing row -->
+        <div class="card">
+          <div class="gotcha-header">
+            <span class="gotcha-num">24</span>
+            <div>
+              <div class="gotcha-title">Sheets Update Silently Does Nothing If Row Doesn't Exist Yet</div>
+              <div class="gotcha-severity sev-high">🟠 High — new invoices never get their status updated</div>
+            </div>
+          </div>
+          <p class="gotcha-body">The Update operation finds an existing row by Invoice_ID and updates it. It does <strong>not</strong> create a new row if none matches. This means: if Invoice_ID has a typo, extra space, or the row was deleted, the update silently does nothing. Here's how to detect and prevent this:</p>
+          <pre id="updateguard">// HOW TO VERIFY updates are working:
+// After running Execute Workflow, open your Google Sheet
+// The Status column should change from "Unpaid" → "Reminder Sent"
+// The Last_Reminder_Date column should have today's date
+// If those don't change → update is failing silently
+
+// COMMON CAUSES:
+// 1. Invoice_ID mismatch (trailing space, wrong case)
+//    FIX: Open Read Sheet node output → copy exact Invoice_ID value
+//         Paste it into a sheet row and re-test
+
+// 2. matchingColumns field name doesn't match sheet header exactly
+//    FIX: Go to Update Sheet node → Columns section →
+//         "Match By" dropdown → select "Invoice_ID" from the list
+//         (don't type it manually — select from dropdown)
+
+// 3. Sheet has merged cells or hidden rows
+//    FIX: Un-merge all cells. Ensure Row 1 is the header, Row 2+ is data
+
+// SAFE ALTERNATIVE — use "Upsert" operation instead of "Update":
+// operation: "upsert"  → creates row if not found, updates if found
+// This is safer for production use</pre>
+          <button class="copy-btn" onclick="copyCode('updateguard')" style="margin-top:10px">📋 Copy Update Debug Guide</button>
+        </div>
+
+        <!-- GAP 25: n8n Cloud vs self-hosted -->
+        <div class="card">
+          <div class="gotcha-header">
+            <span class="gotcha-num">25</span>
+            <div>
+              <div class="gotcha-title">n8n Cloud vs Self-Hosted — Different Limits and Behavior</div>
+              <div class="gotcha-severity sev-high">🟠 High — Cloud free tier deactivates workflows after inactivity</div>
+            </div>
+          </div>
+          <p class="gotcha-body">This guide is written for <strong>self-hosted n8n</strong> (Docker/Railway). If you use <strong>n8n Cloud</strong> (cloud.n8n.io), key behaviors differ:</p>
+          <div style="overflow-x:auto;margin-top:12px">
+            <table>
+              <thead><tr><th>Feature</th><th>Self-Hosted (this guide)</th><th>n8n Cloud Free</th></tr></thead>
+              <tbody>
+                <tr><td>Executions/month</td><td>Unlimited</td><td>200 executions</td></tr>
+                <tr><td>Active workflows</td><td>Unlimited</td><td>2 active workflows</td></tr>
+                <tr><td>Workflow deactivation</td><td>Never auto-deactivates</td><td>⚠️ Deactivates after 14 days inactivity</td></tr>
+                <tr><td>Webhook URL format</td><td>/webhook/your-path</td><td>/webhook/your-path (same)</td></tr>
+                <tr><td>OAuth redirect URI</td><td>https://YOUR-DOMAIN/rest/oauth2-credential/callback</td><td>https://app.n8n.cloud/rest/oauth2-credential/callback</td></tr>
+                <tr><td>Cost</td><td>~$5/mo VPS</td><td>Free tier / $20+ paid</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="check-item" style="margin-top:12px">
+            <span class="check-icon check-warn">!</span>
+            <div>If using n8n Cloud: update the OAuth redirect URI in Google Cloud Console to <code>https://app.n8n.cloud/rest/oauth2-credential/callback</code> — the self-hosted URI will fail.</div>
+          </div>
+        </div>
+
+        <!-- GAP 26: Gmail CC/BCC -->
+        <div class="card">
+          <div class="gotcha-header">
+            <span class="gotcha-num">26</span>
+            <div>
+              <div class="gotcha-title">Adding CC/BCC to Gmail Node — Not Obvious in the UI</div>
+              <div class="gotcha-severity sev-medium">🟡 Medium — escalation emails should CC you for tracking</div>
+            </div>
+          </div>
+          <p class="gotcha-body">The Gmail node's <code>sendTo</code> field only accepts one address. For CC/BCC (recommended on Tier 3 escalation emails), use the <strong>Options</strong> section of the Gmail node:</p>
+          <pre id="ccbcc">// In the Gmail node → scroll to "Options" section → Add Option:
+// CC:  your_email@gmail.com     (you get a copy for your records)
+// BCC: your_email@gmail.com     (invisible copy — client can't see)
+
+// In JSON — add to "options" object in each Gmail node:
+"options": {
+  "appendAttribution": false,
+  "ccList": "YOUR_EMAIL@gmail.com",
+  "bccList": ""
+}
+
+// For the escalation node (Send Escalation), recommended setup:
+"options": {
+  "appendAttribution": false,
+  "ccList": "YOUR_EMAIL@gmail.com",   // you see it too
+  "replyTo": "YOUR_EMAIL@gmail.com"   // client replies go to you
+}
+
+// Note: ccList and bccList also accept ={{ $json.field }} expressions
+// Useful if you store an account manager email in the sheet</pre>
+          <button class="copy-btn" onclick="copyCode('ccbcc')" style="margin-top:10px">📋 Copy CC/BCC Config</button>
+        </div>
+
+        <!-- GAP 27: Partial execution + retry double-send -->
+        <div class="card">
+          <div class="gotcha-header">
+            <span class="gotcha-num">27</span>
+            <div>
+              <div class="gotcha-title">Partial Execution Failure + Retry = Clients Get Double Emails</div>
+              <div class="gotcha-severity sev-high">🟠 High — n8n retry re-runs from scratch, not from failure point</div>
+            </div>
+          </div>
+          <p class="gotcha-body">If the workflow processes 10 invoices and fails on invoice 6 (e.g. Gmail rate limit hit), invoices 1–5 got emails but their <code>Last_Reminder_Date</code> may not have been updated yet. When n8n retries, it re-runs the full workflow — potentially re-emailing the first 5 clients. The deduplication cooldown partially protects against this, but only if the sheet was updated before the failure.</p>
+          <pre id="idempotent">// PROTECTION STRATEGY — update the sheet BEFORE sending the email:
+// Reorder nodes: Code node → Update Sheet → Gmail send
+// This way, even if Gmail fails, the sheet already shows "Reminder Sent"
+// and the next run's deduplication will skip that invoice
+
+// WHY THE CURRENT ORDER (Gmail → Update) IS RISKY:
+// Invoice processed → Gmail sent → workflow crashes → sheet not updated
+// Next run: invoice looks unsent → sends again → duplicate email
+
+// ALTERNATIVE: Add a "Mark as Processing" update before Gmail:
+// Set Status = "Processing" before send, then Status = "Reminder Sent" after
+// If workflow crashes mid-send, "Processing" acts as a lock
+
+// SIMPLEST FIX for small volumes:
+// Set COOLDOWN_HOURS = 24 in Code node
+// Even if double-sent, client gets 2 emails max in 24 hours
+// Annoying but not catastrophic</pre>
+          <button class="copy-btn" onclick="copyCode('idempotent')" style="margin-top:10px">📋 Copy Idempotency Strategy</button>
+        </div>
+
+        <!-- GAP 28: rawBody webhook setting — FIXED IN JSON -->
+        <div class="card">
+          <div class="gotcha-header">
+            <span class="gotcha-num">28</span>
+            <div>
+              <div class="gotcha-title">Stripe Signature Verifier Needs rawBody Enabled — Fixed in v2 JSON</div>
+              <div class="gotcha-severity sev-critical">🔴 Critical — rawBody is undefined without this option, signature check always fails</div>
+            </div>
+          </div>
+          <p class="gotcha-body">The v2 Webhook JSON now includes <code>"rawBody": true</code> in the webhook node options — this is what populates <code>$json.rawBody</code> for the Stripe signature verifier. If you manually configure the webhook node in the UI, you must also enable this:</p>
+          <pre id="rawbodyset">// In the Webhook node UI:
+// Scroll to "Options" section → click "Add Option"
+// Select: "Raw Body" → toggle ON
+// This makes $json.rawBody available in downstream nodes
+
+// In JSON (already set in v2 wf2json above):
+"options": { "rawBody": true }
+
+// VERIFY it's working:
+// Execute the Webhook with a test POST request
+// Click the Webhook node output → look for "rawBody" key in json
+// It should contain the raw request body string
+// If rawBody is missing → the option is not enabled
+
+// WITHOUT rawBody enabled:
+// $input.first().json.rawBody → undefined
+// crypto.createHmac(...).update(undefined) → incorrect hash
+// Stripe signature check always fails → all legitimate payments rejected</pre>
+          <button class="copy-btn" onclick="copyCode('rawbodyset')" style="margin-top:10px">📋 Copy rawBody Guide</button>
+        </div>
+
+        <div class="card" style="border-color:rgba(16,185,129,0.35);background:linear-gradient(135deg,rgba(16,185,129,0.07),rgba(6,182,212,0.04))">
+          <div class="card-title">✅ Final Pre-Launch Checklist — All 28 Gaps Covered</div>
+          <div style="display:flex;flex-direction:column;gap:10px;margin-top:4px">
+            <div class="check-item"><span class="check-icon check-done">✓</span><div><strong>OAuth Consent Screen</strong> configured — External app, all 3 scopes added, your email as test user</div></div>
+            <div class="check-item"><span class="check-icon check-done">✓</span><div><strong>Google credentials created in n8n first</strong> — before importing any JSON</div></div>
+            <div class="check-item"><span class="check-icon check-done">✓</span><div><strong>After import: every node re-linked</strong> — no red badges, credential dropdown set per node</div></div>
+            <div class="check-item"><span class="check-icon check-done">✓</span><div><strong>OAuth scopes verified:</strong> spreadsheets + gmail.send + drive.readonly — all 3 added in Consent Screen</div></div>
+            <div class="check-item"><span class="check-icon check-done">✓</span><div><strong>Gmail App Password generated</strong> if using SMTP mode (not needed for OAuth2 node approach)</div></div>
+            <div class="check-item"><span class="check-icon check-done">✓</span><div><strong>Switch node version confirmed</strong> — v3 params if n8n ≥1.10, or v1 fallback JSON applied</div></div>
+            <div class="check-item"><span class="check-icon check-done">✓</span><div><strong>scheduleTrigger used</strong> (not deprecated cron) — verified with n8n version check in Settings → About</div></div>
+            <div class="check-item"><span class="check-icon check-done">✓</span><div><strong>Sheet ID extracted</strong> from URL /d/SHEET_ID/edit and replaced in both Sheets nodes</div></div>
+            <div class="check-item"><span class="check-icon check-done">✓</span><div><strong>Sheets node output verified</strong> — Execute Node shows named keys (Invoice_ID, Client_Name) not values:[[]]</div></div>
+            <div class="check-item"><span class="check-icon check-done">✓</span><div><strong>Column headers exact match</strong> — no trailing spaces, correct casing, verified via n8n Output panel</div></div>
+            <div class="check-item"><span class="check-icon check-done">✓</span><div><strong>Due_Date column</strong> formatted as Plain Text in Sheets, all dates entered as YYYY-MM-DD</div></div>
+            <div class="check-item"><span class="check-icon check-done">✓</span><div><strong>Last_Reminder_Date column</strong> exists and is Plain Text — required for deduplication to work</div></div>
+            <div class="check-item"><span class="check-icon check-done">✓</span><div><strong>All Gmail subjects/bodies use ={{ }} syntax</strong> — v2 JSON has this correct, verify if you customized</div></div>
+            <div class="check-item"><span class="check-icon check-done">✓</span><div><strong>Test emails used while building</strong> — your own email in sheet rows, not real client emails</div></div>
+            <div class="check-item"><span class="check-icon check-done">✓</span><div><strong>Webhook tested with Test URL</strong> using curl/Postman before activating workflow</div></div>
+            <div class="check-item"><span class="check-icon check-done">✓</span><div><strong>Stripe webhook uses Production URL</strong> — /webhook/invoice-paid not /webhook-test/invoice-paid</div></div>
+            <div class="check-item"><span class="check-icon check-done">✓</span><div><strong>Stripe signature verification</strong> Code node added before "Mark Invoice as Paid" node</div></div>
+            <div class="check-item"><span class="check-icon check-done">✓</span><div><strong>Docker volume mount verified</strong> — ls ~/.n8n/ shows database.sqlite and config files</div></div>
+            <div class="check-item"><span class="check-icon check-done">✓</span><div><strong>Backup created</strong> — tar of ~/.n8n/ stored somewhere safe before going live</div></div>
+            <div class="check-item"><span class="check-icon check-done">✓</span><div><strong>Execution order v1</strong> confirmed in both global Settings and per-workflow Settings tab</div></div>
+            <div class="check-item"><span class="check-icon check-done">✓</span><div><strong>Error Handler workflow</strong> imported, activated, linked in each workflow's Settings → Error Workflow</div></div>
+            <div class="check-item"><span class="check-icon check-done">✓</span><div><strong>OAuth token expiry plan</strong> — weekly re-auth reminder set, OR using Google Workspace, OR app published</div></div>
+            <div class="check-item"><span class="check-icon check-warn">!</span><div><strong>Rate limit guard added</strong> to Code node if you have more than 50 overdue invoices at once</div></div>
+            <div class="check-item"><span class="check-icon check-warn">!</span><div><strong>Only activate (toggle ON) after full test</strong> — Execute Workflow manually first, confirm emails look right</div></div>
+            <div class="check-item"><span class="check-icon check-done">✓</span><div><strong>Correct build order followed</strong> — server → Google Sheet → Cloud Console → n8n credentials → import JSON → test → real data → activate</div></div>
+            <div class="check-item"><span class="check-icon check-done">✓</span><div><strong>Code node debugged</strong> — Execute Node shows correct Output with daysOverdue (number) and tier (1/2/3) on each item</div></div>
+            <div class="check-item"><span class="check-icon check-done">✓</span><div><strong>Sheet Update verified</strong> — Status column changed to "Reminder Sent" and Last_Reminder_Date filled after test run</div></div>
+            <div class="check-item"><span class="check-icon check-done">✓</span><div><strong>n8n Cloud users:</strong> OAuth redirect URI updated to app.n8n.cloud URL in Google Cloud Console</div></div>
+            <div class="check-item"><span class="check-icon check-done">✓</span><div><strong>CC/BCC added</strong> to escalation Gmail node options so you receive a copy of all Tier 3 emails</div></div>
+            <div class="check-item"><span class="check-icon check-done">✓</span><div><strong>rawBody enabled</strong> on Webhook node — verified by checking Output panel for rawBody key after test POST</div></div>
+            <div class="check-item"><span class="check-icon check-warn">!</span><div><strong>Execution order considered</strong> — for production, consider updating sheet Before sending email to prevent double-sends on retry</div></div>
+          </div>
+        </div>
+
+      </div><!-- /sub-fixes -->
+
+
+    </div><!-- /content-wrap -->
+  </section><!-- /sec-setup -->
+
+</div>
+
+<!-- BOTTOM NAV 24px -->
+<nav>
+  <div class="nav-item active" onclick="switchTab('home')" id="nav-home">
+    <div class="nav-pill">
+      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      Home
+    </div>
+  </div>
+  <div class="nav-item" onclick="switchTab('workflow')" id="nav-workflow">
+    <div class="nav-pill">
+      <svg viewBox="0 0 24 24"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 012 2v7"/><line x1="6" y1="9" x2="6" y2="21"/></svg>
+      Workflow
+    </div>
+  </div>
+  <div class="nav-item" onclick="switchTab('build')" id="nav-build">
+    <div class="nav-pill">
+      <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      Build
+    </div>
+  </div>
+  <div class="nav-item" onclick="switchTab('code')" id="nav-code">
+    <div class="nav-pill">
+      <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      Code
+    </div>
+  </div>
+  <div class="nav-item" onclick="switchTab('roi')" id="nav-roi">
+    <div class="nav-pill">
+      <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+      ROI
+    </div>
+  </div>
+  <div class="nav-item" onclick="switchTab('setup')" id="nav-setup">
+    <div class="nav-pill">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/><path d="M15.54 8.46a5 5 0 010 7.07M8.46 8.46a5 5 0 000 7.07"/></svg>
+      Setup
+    </div>
+  </div>
+</nav>
+
+<!-- Theme Toggle -->
+<button class="toggle-btn" id="themeToggle" onclick="toggleTheme()">🌙 Dark</button>
+
+<!-- Offline Toast -->
+<div class="offline-toast" id="offlineToast">📴 You're offline — cached content available</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// (create a downloadable html only using computer tools and can view in claude artifact .  use bottom navigation bar 24px )
+
+// ===== TAB MAP =====
+const tabMap = {
+  home:     { sec: 'sec-home',     nav: 'nav-home' },
+  workflow: { sec: 'sec-workflow', nav: 'nav-workflow' },
+  build:    { sec: 'sec-build',    nav: 'nav-build' },
+  code:     { sec: 'sec-code',     nav: 'nav-code' },
+  roi:      { sec: 'sec-roi',      nav: 'nav-roi' },
+  setup:    { sec: 'sec-setup',    nav: 'nav-setup' }
+};
+
+// ===== SUB-TAB SWITCHER =====
+function switchSubTab(id) {
+  document.querySelectorAll('.sub-tab').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.sub-section').forEach(s => s.classList.remove('active'));
+  document.querySelector(`#sub-${id}`).classList.add('active');
+  // find clicked button by matching onclick
+  document.querySelectorAll('.sub-tab').forEach(b => {
+    if (b.getAttribute('onclick').includes(`'${id}'`)) b.classList.add('active');
+  });
+}
+
+// ===== COPY TO CLIPBOARD =====
+function copyCode(id) {
+  const el = document.getElementById(id);
+  const text = el ? el.textContent : '';
+  navigator.clipboard.writeText(text).then(() => {
+    // find the button that triggered this
+    document.querySelectorAll(`.copy-btn`).forEach(btn => {
+      if (btn.getAttribute('onclick').includes(`'${id}'`)) {
+        const orig = btn.textContent;
+        btn.textContent = '✅ Copied!';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.textContent = orig; btn.classList.remove('copied'); }, 2000);
+      }
+    });
+  }).catch(() => {
+    // Fallback
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta);
+    ta.select(); document.execCommand('copy');
+    document.body.removeChild(ta);
+  });
+}
+
+
+function spawnRipple(el, e) {
+  el.classList.add('ripple-host');
+  const r = el.getBoundingClientRect();
+  const size = Math.max(r.width, r.height) * 1.5;
+  const x = (e.clientX || r.left + r.width/2) - r.left - size/2;
+  const y = (e.clientY || r.top  + r.height/2) - r.top  - size/2;
+  const rip = document.createElement('span');
+  rip.className = 'ripple';
+  rip.style.cssText = `width:${size}px;height:${size}px;left:${x}px;top:${y}px`;
+  el.appendChild(rip);
+  setTimeout(() => rip.remove(), 600);
+}
+
+// Add ripple to all buttons
+document.querySelectorAll('.btn, .nav-item').forEach(el => {
+  el.addEventListener('click', e => spawnRipple(el, e));
+});
+
+// ===== TAB SWITCH =====
+function switchTab(tab) {
+  Object.entries(tabMap).forEach(([key, val]) => {
+    const sec = document.getElementById(val.sec);
+    const nav = document.getElementById(val.nav);
+    const wasActive = nav.classList.contains('active');
+    if (key === tab) {
+      sec.classList.add('active');
+      nav.classList.add('active');
+      // Bounce icon if newly activated
+      if (!wasActive) {
+        nav.classList.add('nav-icon-bounce');
+        setTimeout(() => nav.classList.remove('nav-icon-bounce'), 500);
+      }
+    } else {
+      sec.classList.remove('active');
+      nav.classList.remove('active');
+    }
+  });
+  document.getElementById('app').scrollTop = 0;
+
+  // Trigger per-section animations
+  requestAnimationFrame(() => {
+    if (tab === 'workflow') animateWorkflowNodes();
+    if (tab === 'build')    triggerStepRings();
+    if (tab === 'roi')      animateFeatureCards();
+    triggerRevealObserver();
+    animateCounters();
+  });
+}
+
+// ===== WORKFLOW NODE CASCADE =====
+function animateWorkflowNodes() {
+  const nodes = document.querySelectorAll('#sec-workflow .wf-node');
+  nodes.forEach((n, i) => {
+    n.classList.remove('wf-visible');
+    setTimeout(() => n.classList.add('wf-visible'), 80 + i * 90);
+  });
+}
+
+// ===== STEP NUMBER PULSE RINGS =====
+function triggerStepRings() {
+  const nums = document.querySelectorAll('#sec-build .step-num');
+  nums.forEach((n, i) => {
+    n.classList.remove('ring');
+    setTimeout(() => {
+      n.classList.add('ring');
+      setTimeout(() => n.classList.remove('ring'), 800);
+    }, 150 + i * 120);
+  });
+}
+
+// ===== FEATURE CARD STAGGER =====
+function animateFeatureCards() {
+  const cards = document.querySelectorAll('.feature-card');
+  cards.forEach((c, i) => {
+    c.classList.remove('fc-visible');
+    setTimeout(() => c.classList.add('fc-visible'), 60 + i * 80);
+  });
+}
+
+// ===== SCROLL REVEAL (IntersectionObserver) =====
+function triggerRevealObserver() {
+  const targets = document.querySelectorAll('.reveal, .reveal-left');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const delay = el.dataset.delay || 0;
+        setTimeout(() => el.classList.add('visible'), Number(delay));
+        io.unobserve(el);
+      }
+    });
+  }, { threshold: 0.12 });
+  targets.forEach(el => io.observe(el));
+}
+
+// Attach reveal classes to cards and tiers on page load
+function initRevealClasses() {
+  document.querySelectorAll('.card').forEach((c, i) => {
+    c.classList.add('reveal');
+    c.dataset.delay = i * 60;
+  });
+  document.querySelectorAll('.tier').forEach((t, i) => {
+    t.classList.add('reveal-left');
+    t.dataset.delay = i * 80;
+  });
+  document.querySelectorAll('.roi-card').forEach((r, i) => {
+    r.classList.add('reveal');
+    r.dataset.delay = i * 70;
+  });
+  document.querySelectorAll('.step').forEach((s, i) => {
+    s.classList.add('reveal');
+    s.dataset.delay = i * 55;
+  });
+  triggerRevealObserver();
+}
+
+// ===== CARD TILT (mouse parallax) =====
+function initCardTilt() {
+  if (window.matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        const cx = r.left + r.width / 2;
+        const cy = r.top  + r.height / 2;
+        const dx = (e.clientX - cx) / (r.width  / 2);
+        const dy = (e.clientY - cy) / (r.height / 2);
+        card.style.transform = `perspective(800px) rotateY(${dx * 4}deg) rotateX(${-dy * 4}deg) translateZ(4px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+  }
+}
+
+// ===== COUNTER ANIMATION with shimmer =====
+function animateCounters() {
+  document.querySelectorAll('[data-target]').forEach(el => {
+    const target = parseInt(el.dataset.target);
+    const duration = 1300;
+    const start = performance.now();
+    const suffix = el.closest('.kpi-card')
+      ? (el.dataset.target === '94' ? '%' : '')
+      : (el.dataset.target === '94' ? '%' : el.dataset.target === '12' ? 'd' : 'h');
+
+    el.classList.remove('shimmer', 'flash');
+
+    function update(now) {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const val = Math.round(target * eased);
+      el.textContent = val + suffix;
+      if (progress < 1) {
+        requestAnimationFrame(update);
+      } else {
+        el.textContent = target + suffix;
+        // Shimmer/flash at end
+        if (el.classList.contains('kpi-num')) {
+          el.classList.add('shimmer');
+          setTimeout(() => el.classList.remove('shimmer'), 750);
+        }
+        if (el.classList.contains('roi-num')) {
+          el.classList.add('flash');
+          setTimeout(() => el.classList.remove('flash'), 700);
+        }
+      }
+    }
+    requestAnimationFrame(update);
+  });
+}
+
+// ===== THEME TOGGLE with spin =====
+let isDark = true;
+function toggleTheme() {
+  isDark = !isDark;
+  document.body.classList.toggle('light', !isDark);
+  const btn = document.getElementById('themeToggle');
+  btn.textContent = isDark ? '🌙 Dark' : '☀️ Light';
+  btn.classList.remove('spinning');
+  void btn.offsetWidth; // reflow to restart animation
+  btn.classList.add('spinning');
+  setTimeout(() => btn.classList.remove('spinning'), 450);
+}
+
+// ===== OFFLINE TOAST with shake =====
+let toastVisible = false;
+function showOfflineToast(msg) {
+  const toast = document.getElementById('offlineToast');
+  toast.textContent = msg;
+  if (toastVisible) {
+    toast.classList.remove('shake');
+    void toast.offsetWidth;
+    toast.classList.add('shake');
+    setTimeout(() => toast.classList.remove('shake'), 450);
+  } else {
+    toast.classList.add('show');
+    toastVisible = true;
+  }
+  setTimeout(() => { toast.classList.remove('show'); toastVisible = false; }, 4000);
+}
+window.addEventListener('offline', () => showOfflineToast('📴 Offline — cached content available'));
+window.addEventListener('online',  () => showOfflineToast('✅ Back online!'));
+
+// ===== PWA INSTALL =====
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById('installBanner').classList.add('show');
+});
+document.getElementById('installBtn').addEventListener('click', async () => {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    document.getElementById('installBanner').classList.remove('show');
+  }
+});
+
+// ===== PWA MANIFEST =====
+const manifest = {
+  name: "n8n Invoice Follow-Up System", short_name: "InvoiceBot",
+  description: "Automate invoice follow-ups with n8n",
+  start_url: "/", display: "standalone",
+  background_color: "#0b1120", theme_color: "#6366f1",
+  icons: [{ src: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%236366f1'/><text y='.9em' font-size='70' x='10'>🤖</text></svg>", sizes: "192x192", type: "image/svg+xml" }]
+};
+const mBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+const mURL = URL.createObjectURL(mBlob);
+const mLink = document.createElement('link'); mLink.rel = 'manifest'; mLink.href = mURL;
+document.head.appendChild(mLink);
+
+// ===== SERVICE WORKER =====
+const swCode = `
+const CACHE_NAME='n8n-invoice-v3';
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE_NAME).then(c=>c.addAll(['/']))));
+self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).catch(()=>r))));
+`;
+if ('serviceWorker' in navigator) {
+  const swBlob = new Blob([swCode], { type: 'application/javascript' });
+  navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+}
+
+// ===== SYNTAX HIGHLIGHTING =====
+function highlightCode() {
+  document.querySelectorAll('pre').forEach(pre => {
+    let h = pre.textContent;
+    h = h.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    // JSON keys
+    h = h.replace(/"([^"]+)"(\s*:)/g, '<span class="key">"$1"</span>$2');
+    // String values after colon
+    h = h.replace(/(:)\s*"([^"]*)"/g, '$1 <span class="val">"$2"</span>');
+    // JS keywords
+    h = h.replace(/\b(const|let|var|return|for|if|else|new|true|false|null|await|async|function|of)\b/g,'<span class="kw">$1</span>');
+    // Numbers
+    h = h.replace(/\b(\d+)\b(?![^<]*>)/g,'<span class="num">$1</span>');
+    // Line comments //
+    h = h.replace(/(\/\/[^\n&]*)/g,'<span class="cmt">$1</span>');
+    // Block comments /* */
+    h = h.replace(/(\/\*[\s\S]*?\*\/)/g,'<span class="cmt">$1</span>');
+    // Shell comments #
+    h = h.replace(/(^|\n)(#[^\n]*)/g,'$1<span class="cmt">$2</span>');
+    pre.innerHTML = h;
+  });
+}
+
+// ===== INIT =====
+window.addEventListener('load', () => {
+  initRevealClasses();
+  initCardTilt();
+  highlightCode();
+  setTimeout(animateCounters, 600);
+  triggerRevealObserver();
+});
+</script>
+</body>
+</html>
